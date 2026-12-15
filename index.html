@@ -457,11 +457,7 @@
           <button class="mail-btn" type="button" id="tfSend" style="cursor:pointer;font:inherit" data-i18n="tfSend">게시글 등록하기</button>
           <button class="soon-btn" type="button" id="tfCard" style="cursor:pointer;font:inherit">카드 복사하기</button>
           <button class="soon-btn" type="button" id="roomClose2" style="cursor:pointer;font:inherit">닫기</button>
-          <a class="modal-ad" href="folderkeeper/" aria-label="FolderKeeper 소개 보기">
-            <span class="modal-ad-tag">AD</span>
-            <span class="modal-ad-main">FolderKeeper</span>
-            <span class="modal-ad-sub">폴더는 펼쳐야 보이는 겁니다 · 무료 다운로드</span>
-          </a>
+          <a class="modal-ad has-img" href="./" aria-label="st. Hadoong 바로가기"><img src="ad-default.png" alt="st. Hadoong"></a>
         </div>
           </div>
         </div>
@@ -515,8 +511,8 @@ async function loadModalAd(lang){
       return;
     }catch(e){}
   }
-  box.classList.remove("has-img");box.removeAttribute("target");
-  box.href="folderkeeper/";box.innerHTML=modalAdDefault;
+  box.classList.add("has-img");box.removeAttribute("target");
+  box.href="./";box.innerHTML=modalAdDefault;
 }
 let currentLang="ko";
 function setLang(lang){
