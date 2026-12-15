@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#FEE500"/>
+  <g transform="translate(13,72) scale(0.8)">
+    <path d="M150 118 L150 394 L386 394 L386 118" fill="none" stroke="#191919" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M186 92 L186 368 L422 368 L422 92" fill="#fff8c9" stroke="#191919" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M222 66 L222 342 L458 342 L458 66 Z" fill="#ffffff" stroke="#191919" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M222 66 L244 66 L244 342 L222 342" fill="#191919"/>
+    <text x="356" y="268" font-family="Arial, Helvetica, sans-serif" font-size="175" font-weight="800" fill="#191919" text-anchor="middle">F</text>
+  </g>
+</svg>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hadoongstudio</title>
+<meta name="description" content="hadoongstudio가 만든 프로그램을 카테고리별로 소개하는 곳입니다.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#FEE500; --ink:#191919; --muted:#5f6672; --line:#e8ebf1; --orange:#fa6229;
+  }
+  *{box-sizing:border-box}
+  body{-webkit-font-smoothing:antialiased;margin:0;color:var(--ink);background:#fff;line-height:1.65;
+    word-break:keep-all;
+    font-family:"Pretendard","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif}
+  a{color:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+  header.top{position:sticky;top:0;background:rgba(63,64,66,.95);backdrop-filter:blur(8px);z-index:10}
+  .top-in{display:flex;align-items:center;gap:14px;padding:14px 0;color:#fff}
+  .brand{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  nav{margin-left:auto;display:flex;gap:20px;font-size:14px;color:#f3efe8}
+  nav a{text-decoration:none}
+  nav a:hover{color:#fff}
+  .hero{background:#3f4042;color:#fff;text-align:center;padding:84px 0 72px;
+    font-family:"Noto Serif KR","Hamchorom Batang","SeoulNamsan",Georgia,serif;font-weight:300}
+  .hero .pill{display:inline-block;border:1px solid #3a3f47;border-radius:999px;
+    padding:5px 16px;font-size:13px;font-weight:700;color:#e8ebf1}
+  .hero .pill b{color:var(--yellow)}
+  h1{font-weight:400;font-size:46px;line-height:1.14;letter-spacing:-.035em;margin:24px auto 16px;max-width:680px}
+  h1 em{font-style:normal;color:var(--yellow)}
+  .lead{color:#f3efe8;font-size:17px;max-width:760px;margin:0 auto}
+  .values{display:flex;gap:12px 36px;justify-content:center;flex-wrap:wrap;margin-top:36px;
+    font-size:14.5px;color:#f3efe8}
+  .values b{color:#fff}
+  .values span::before{content:"✓ ";color:var(--yellow);font-weight:800}
+  section{padding:56px 0 76px;font-family:"Courier New","Malgun Gothic",monospace;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  .spec-row{display:flex;gap:14px 34px;flex-wrap:wrap;justify-content:center;
+    color:var(--muted);font-size:13px;margin-top:12px}
+  .spec-row b{color:var(--ink);font-size:16px}
+  .hero-spec{color:#f3efe8;margin-top:34px}
+  .hero-spec b{color:#fff}
+  h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+  .cat{margin-bottom:44px}
+
+  .app-icons{display:flex;gap:12px;align-items:center;margin:4px 0 76px}
+  .app-icons a{display:block;line-height:0;border-radius:14px;transition:transform .15s,box-shadow .15s}
+  .app-icons a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(25,35,60,.14)}
+  .app-icons img{width:52px;height:52px;border-radius:14px}
+  .featured{display:flex;gap:16px;align-items:center;text-decoration:none;
+    border:1px solid var(--line);border-radius:18px;padding:16px 20px;background:#fffdf0;
+    transition:box-shadow .15s,transform .15s}
+  .featured:hover{box-shadow:0 18px 40px rgba(25,35,60,.12);transform:translateY(-2px)}
+  .featured img{width:48px;height:48px;border-radius:13px;flex:none}
+  .featured h3{margin:0 0 2px;font-size:20px;letter-spacing:-.02em;line-height:1.3}
+  .featured p{margin:0;color:#3c434f;font-size:14px;line-height:1.45}
+  .meta{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+  .badge{background:var(--ink);color:var(--yellow);border-radius:999px;padding:3px 12px;
+    font-size:12px;font-weight:800}
+  .badge.light{background:#f1f3f7;color:#3c434f}
+  .price{color:var(--muted);font-size:13.5px}
+  .price b{color:var(--ink);font-size:16px}
+  .go{background:var(--ink);color:#fff;border-radius:999px;
+    padding:8px 18px;font-weight:800;font-size:13.5px;white-space:nowrap}
+
+  .row{display:flex;gap:18px;align-items:center;padding:18px 6px;
+    border-bottom:1px solid var(--line);text-decoration:none}
+  .row img{width:52px;height:52px;border-radius:12px;flex:none}
+  .row h3{margin:0;font-size:17px}
+  .row p{margin:0;color:var(--muted);font-size:14px}
+  .row .badge{margin-left:auto;flex:none}
+  .soon{color:var(--muted);font-size:14px;padding:14px 6px;margin-top:14px;border-bottom:1px dashed #cfd5df}
+
+
+  .updates{border-top:1px solid var(--line)}
+  .update{display:flex;gap:20px;padding:18px 6px;border-bottom:1px solid var(--line);align-items:baseline}
+  .update .ver{font-weight:800;white-space:nowrap}
+  .update .date{color:var(--muted);font-size:13px;white-space:nowrap}
+  .update p{margin:0;color:#3c434f;font-size:14.5px}
+  @media (max-width:680px){.update{flex-wrap:wrap;gap:4px 14px}.update p{flex-basis:100%}}
+
+  .info{border:1px solid var(--line);border-radius:24px;padding:28px;background:#fff}
+  .info h3{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
+  .info p{margin:0;color:#3c434f;font-size:15px}
+  .info ul{margin:16px 0 0;padding-left:20px;color:#3c434f;font-size:14.5px}
+  .info li{margin:6px 0}
+  .info .need{margin-top:18px;color:var(--muted);font-size:14px}
+  .info .need b{color:var(--ink)}
+  .info .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .info .mail-btn{background:var(--yellow);color:var(--ink);border:1px solid #e8c900;
+    border-radius:999px;padding:10px 22px;font-weight:800;font-size:14px;text-decoration:none}
+  .info .soon-btn{background:#f1f3f7;color:var(--muted);border:1px solid var(--line);
+    border-radius:999px;padding:10px 22px;font-weight:700;font-size:14px}
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:38px;
+    font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif}
+  .tab-btn{border:1px solid #6b6c6e;background:transparent;color:#f3efe8;border-radius:999px;
+    padding:10px 24px;font:inherit;font-size:15px;cursor:pointer;transition:all .15s}
+  .tab-btn:hover{border-color:var(--yellow);color:#fff}
+  .tab-btn.active{background:var(--yellow);border-color:var(--yellow);color:var(--ink);font-weight:800}
+  .tab-panel{display:none}
+  .tab-panel.on{display:block}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:28px 0 40px}
+  footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+
+  @media (max-width:680px){
+    h1{font-size:36px}
+    .featured{flex-direction:column;align-items:flex-start}
+    .go{margin-left:0}
+    .top-in{flex-wrap:wrap}
+    nav{margin-left:0;gap:12px;font-size:13px;flex-wrap:wrap}
+  }
+
+  /* ===== Brutal Pop (디자인 5번) ===== */
+  :root{--ink:#111;--muted:#444;--line:#111}
+  body{background:#2b2b30;color:#111}
+  .wrap{max-width:860px}
+  header.top{background:#fff;border-bottom:4px solid #111;backdrop-filter:none}
+  .top-in{color:#111}
+  .brand svg{filter:invert(1)}
+  nav{color:#111;font-weight:800}
+  nav a:hover{color:#111;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+  .lang-btn{color:#111!important}
+  .hero{background:transparent;color:#fff;padding:62px 0 52px;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif}
+  .hero svg{height:66px!important;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.9))}
+  h1{font-weight:900;font-size:clamp(38px,6.8vw,74px);line-height:1.02;letter-spacing:-.04em;max-width:840px}
+  h1 em{background:#111;color:#fee500;padding:0 .14em}
+  .lead{display:inline-block;background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:10px 18px;color:#111;font-size:17px;font-weight:800}
+  .tabs{gap:10px;margin-top:36px}
+  .tab-btn{border:3px solid #111;background:#fff;color:#111;border-radius:0;padding:10px 20px;font-size:14px;font-weight:800;box-shadow:5px 5px 0 #111}
+  .tab-btn:hover{color:#111;transform:translate(-1px,-1px);box-shadow:6px 6px 0 #111}
+  .tab-btn.active{background:#fee500;border-color:#111;color:#111}
+  .tab-btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #111}
+  section{background:#fff;border-top:4px solid #111;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif}
+  h2{display:inline-block;background:#111;color:#fee500;padding:6px 14px;letter-spacing:.25em}
+  .featured,.info{background:#fff8d6;border:4px solid #111;border-radius:0;box-shadow:12px 12px 0 #111}
+  .featured:hover{box-shadow:14px 14px 0 #111}
+  .featured{padding:22px}
+  .featured img{width:54px;height:54px;border:3px solid #111;border-radius:0;transform:rotate(-3deg)}
+  .featured h3{font-size:23px;font-weight:900}
+  .featured p,.info p,.info ul,.update p{color:#222}
+  .info{background:#fff}
+  .info h3{font-size:26px;font-weight:900}
+  .badge{background:#111;color:#fee500;border-radius:0}
+  .badge.light{background:#fff;color:#111;border:2px solid #111}
+  .price{color:#444}.price b{color:#111}
+  #downloadBtn{background:#fee500!important;color:#111!important;border:3px solid #111!important;border-radius:0;padding:13px 24px;box-shadow:5px 5px 0 #111!important}
+  #introBtn{background:#fff!important;color:#111!important;border:3px solid #111!important;border-radius:0;padding:13px 24px;box-shadow:5px 5px 0 #111}
+  .app-icons img{width:54px;height:54px;border:3px solid #111;border-radius:0;box-shadow:5px 5px 0 #111}
+  .spec-row{color:#444}.spec-row b{color:#111}
+  .soon{color:#111;font-weight:800;border-bottom:3px dashed #111}
+  .updates{border-top:3px solid #111}.update{border-bottom:2px solid #111}
+  .info .need{color:#444}.info .need b{color:#111}
+  .info .mail-btn{background:#fee500;color:#111;border:3px solid #111;border-radius:0;padding:13px 26px;box-shadow:5px 5px 0 #111}
+  .info .soon-btn{background:#fff;color:#111;border:3px solid #111;border-radius:0;padding:13px 26px;box-shadow:5px 5px 0 #111}
+  footer{background:#111;border-top:4px solid #111;color:#fee500;font-weight:700}
+  .info h3{white-space:nowrap;font-size:min(26px,4.2vw)}
+  .trial-form{display:grid;gap:16px;margin-top:24px;text-align:left}
+  .trial-form label{font-weight:900;font-size:15px;display:grid;gap:8px}
+  .trial-form input,.trial-form textarea{font:inherit;font-weight:600;border:3px solid #111;border-radius:0;padding:13px 16px;background:#fff;width:100%}
+  .trial-form input:focus,.trial-form textarea:focus{outline:3px solid #fee500;outline-offset:2px}
+  .trial-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:680px){.trial-row{grid-template-columns:1fr}}
+  .trial-preview{margin-top:26px;border:4px solid #111;background:#fff8d6;box-shadow:10px 10px 0 #111;padding:24px;text-align:left}
+  .trial-preview .pv-tag{display:inline-block;background:#111;color:#fee500;font-weight:900;padding:4px 12px;font-size:13px}
+  .trial-preview h4{margin:14px 0 8px;font-size:24px;font-weight:900}
+  .trial-preview p{margin:6px 0;color:#222;font-weight:600;white-space:pre-wrap}
+  .trial-preview .pv-meta{margin-top:14px;font-weight:800}
+  .board-bar{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+  .board-bar input{flex:1;min-width:200px;font:inherit;font-weight:600;border:3px solid #111;border-radius:0;padding:13px 16px;background:#fff}
+  .board-bar input:focus{outline:3px solid #fee500;outline-offset:2px}
+  .board{margin-top:22px;display:grid;gap:16px;text-align:left}
+  .board-empty{border:3px dashed #111;padding:44px 24px;text-align:center;font-weight:800;color:#444;background:#fff}
+  .room{border:4px solid #111;background:#fff8d6;box-shadow:9px 9px 0 #111;padding:24px}
+  .room .pv-tag{display:inline-block;background:#111;color:#fee500;font-weight:900;padding:4px 12px;font-size:13px}
+  .room h4{margin:14px 0 8px;font-size:24px;font-weight:900}
+  .room p{margin:6px 0;color:#222;font-weight:600;white-space:pre-wrap}
+  .room .pv-meta{margin-top:14px;font-weight:800}
+  .modal{position:fixed;inset:0;background:rgba(17,17,17,.72);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:36px 16px;z-index:50}
+  .modal.on{display:flex}
+  .modal-box{background:#fff;border:4px solid #111;box-shadow:14px 14px 0 #111;max-width:680px;width:100%;padding:32px;position:relative;text-align:left}
+  .modal-box h3{margin:0 40px 6px 0;font-size:30px;font-weight:900;white-space:normal}
+  .modal-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border:3px solid #111;background:#fee500;font-size:20px;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 #111}
+
+
+  section{padding:44px 0 56px}
+  .info{padding:24px}
+
+  /* ===== Aurora Glass (디자인 4번) ===== */
+  body{background:#121830;color:#eef1ff}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(50% 40% at 15% 8%,rgba(39,67,199,.55),transparent 60%),
+               radial-gradient(45% 40% at 85% 22%,rgba(138,43,226,.45),transparent 60%),
+               radial-gradient(42% 36% at 50% 96%,rgba(0,179,164,.4),transparent 60%)}
+  header.top{background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px)}
+  .top-in{color:#fff}
+  .brand svg{filter:drop-shadow(0 0 10px rgba(254,229,0,.4))}
+  nav{color:#c6cdf5}
+  nav a:hover{color:#fff;text-decoration:none}
+  .lang-btn{color:#c6cdf5!important}
+  .hero{background:transparent;color:#fff}
+  .hero svg{filter:drop-shadow(0 0 24px rgba(254,229,0,.5))}
+  h1 em{background:linear-gradient(92deg,#fee500,#ff9d5c,#c792ff,#6ee7ff);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0}
+  .lead{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);box-shadow:none;color:#dbe1ff;border-radius:999px;backdrop-filter:blur(12px)}
+  .tab-btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#dbe1ff;border-radius:999px;box-shadow:none;backdrop-filter:blur(12px)}
+  .tab-btn:hover{border-color:rgba(254,229,0,.7);color:#fff;transform:none;box-shadow:none}
+  .tab-btn.active{background:#fee500;border-color:#fee500;color:#111;box-shadow:0 10px 34px rgba(254,229,0,.4)}
+  section{background:transparent;border-top:1px solid rgba(255,255,255,.14)}
+  h2{background:transparent;color:#9fb0ff;padding:0}
+  .featured,.info{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:26px;box-shadow:0 28px 70px rgba(0,0,0,.45);backdrop-filter:blur(16px);color:#eef1ff}
+  .featured:hover{border-color:rgba(254,229,0,.55);box-shadow:0 28px 70px rgba(0,0,0,.5)}
+  .featured img,.app-icons img{border:0;border-radius:16px;transform:none;box-shadow:0 14px 36px rgba(255,179,0,.35)}
+  .featured p,.info p,.info ul,.update p{color:#c6cdf5}
+  .badge{background:#fee500;color:#111;border-radius:999px}
+  .badge.light{background:rgba(255,255,255,.12);color:#dbe1ff;border:0}
+  .price{color:#9aa5d6}.price b{color:#fff}
+  #downloadBtn{border:0!important;border-radius:16px;box-shadow:0 12px 40px rgba(254,229,0,.45)!important}
+  #introBtn{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:16px;box-shadow:none}
+  .spec-row{color:#9aa5d6}.spec-row b{color:#fff}
+  .soon{color:#9aa5d6;border-bottom:1px dashed rgba(255,255,255,.25)}
+  .updates{border-top:1px solid rgba(255,255,255,.14)}.update{border-bottom:1px solid rgba(255,255,255,.14)}
+  .info .need{color:#9aa5d6}.info .need b{color:#fff}
+  .info .mail-btn{border:0;border-radius:16px;box-shadow:0 12px 40px rgba(254,229,0,.4)}
+  .info .soon-btn{background:rgba(255,255,255,.1);color:#dbe1ff;border:1px solid rgba(255,255,255,.25);border-radius:16px;box-shadow:none}
+  .board-bar input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:16px;color:#fff}
+  .board-bar input::placeholder{color:#9aa5d6}
+  .board-empty{border:1px dashed rgba(255,255,255,.35);background:rgba(255,255,255,.05);color:#b9c1e8;border-radius:22px}
+  .room,.trial-preview{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.45);color:#eef1ff}
+  .room p,.trial-preview p{color:#c6cdf5}
+  .room .pv-tag,.trial-preview .pv-tag{background:#fee500;color:#111;border-radius:999px}
+  .modal{background:rgba(4,6,18,.78)}
+  .modal-box{background:#101736;border:1px solid rgba(255,255,255,.22);border-radius:26px;box-shadow:0 34px 90px rgba(0,0,0,.6);color:#eef1ff}
+  .modal-close{border:0;border-radius:14px;box-shadow:none}
+  .trial-form input,.trial-form textarea{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:14px;color:#fff}
+  footer{background:transparent;border-top:1px solid rgba(255,255,255,.14);color:#7e89bd}
+
+  /* 오로라 원본 느낌 복원 */
+  .hero{padding:88px 0 66px}
+  .hero svg{height:76px!important}
+  h1{font-size:clamp(42px,7.6vw,88px);line-height:1.05}
+  .lead{background:transparent;border:0;box-shadow:none;color:#b9c1e8;font-size:18px;padding:0;backdrop-filter:none}
+  .tabs{margin-top:42px}
+  .tab-btn{padding:11px 22px;font-size:14px}
+  section{padding:64px 0 76px}
+  .featured{padding:34px}
+  .featured img{width:84px;height:84px;border-radius:24px}
+  .featured h3{font-size:28px}
+  .info{padding:34px}
+  .info h3{font-size:min(28px,4.6vw)}
+
+  /* 배경 패턴 제거: 단색 */
+  body::before{display:none}
+
+  /* 방 만들기 창: 한 화면에 다 보이게 축소 */
+  .modal{align-items:center;padding:14px;overflow:hidden}
+  .modal-box{max-width:600px;max-height:calc(100vh - 28px);overflow-y:auto;padding:20px 22px}
+  .modal-box h3{font-size:22px;margin-bottom:2px}
+  .modal-box p{font-size:13.5px;margin:0}
+  .modal-close{width:32px;height:32px;font-size:15px;top:14px;right:14px}
+  .trial-form{gap:9px;margin-top:14px}
+  .trial-form label{font-size:13px;gap:4px}
+  .trial-form input,.trial-form textarea{padding:8px 12px;font-size:14px}
+  .trial-form textarea{height:52px;resize:none}
+  .trial-row{gap:10px}
+  .trial-preview{padding:12px 16px;margin-top:12px}
+  .trial-preview h4{font-size:16px;margin:4px 0 2px}
+  .trial-preview p{font-size:13px}
+  .trial-actions{margin-top:12px;gap:8px}
+  .trial-actions .mail-btn,.trial-actions .soon-btn{padding:10px 18px;font-size:14px}
+
+  /* 닫기 X 항상 보이게 */
+  .modal-close{position:absolute;top:12px;right:12px;width:38px;height:38px;background:#fee500;color:#111;font-size:22px;line-height:1;z-index:5;display:flex;align-items:center;justify-content:center}
+
+  /* 방 만들기 창 더 축소: 위아래 안 짤리게 */
+  .modal{align-items:flex-start;overflow-y:auto;padding:10px}
+  .modal-box{max-height:none;margin:auto;padding:16px 18px}
+  .modal-box h3{font-size:19px}
+  .modal-box p{font-size:12.5px}
+  .trial-form{gap:7px;margin-top:10px}
+  .trial-form label{font-size:12px;gap:3px}
+  .trial-form input,.trial-form textarea{padding:6px 10px;font-size:13px;border-radius:10px}
+  .trial-form textarea{height:38px}
+  .trial-preview{padding:9px 13px;margin-top:9px;border-radius:16px}
+  .trial-preview h4{font-size:14px}
+  .trial-preview p{font-size:12px;margin:1px 0}
+  .trial-preview .pv-tag{font-size:11px;padding:2px 9px}
+  .modal-box .btns{margin-top:10px;gap:7px}
+  .modal-box .btns button{padding:8px 14px;font-size:13px}
+  .modal-close{width:32px;height:32px;font-size:18px;top:10px;right:10px}
+
+  /* 네이버식 게시판 (UI 유지) */
+  .board-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;overflow:hidden;border-radius:16px}
+  .board-table th{background:rgba(255,255,255,.1);color:#dbe1ff;font-weight:800;padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.22);text-align:center;white-space:nowrap}
+  .board-table td{padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.12);color:#c6cdf5;text-align:center;white-space:nowrap}
+  .board-table td.title{text-align:left;white-space:normal}
+  .board-table td.title a{color:#fff;font-weight:700;text-decoration:none}
+  .board-table td.title a:hover{color:#fee500;text-decoration:underline}
+  .board-table tr:hover td{background:rgba(255,255,255,.04)}
+  .board-table .empty td{padding:38px 10px;color:#9aa5d6;font-weight:700}
+  .board-status{display:inline-block;background:#fee500;color:#111;font-weight:800;font-size:12px;border-radius:999px;padding:2px 10px}
+  .board-pager{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .board-pager span{min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25);border-radius:9px;color:#9aa5d6;font-size:13px;font-weight:700;padding:0 8px}
+  .board-pager span.on{background:#fee500;border-color:#fee500;color:#111}
+  @media(max-width:640px){.board-table th:nth-child(4),.board-table td:nth-child(4){display:none}}
+
+  .trial-row3{grid-template-columns:.8fr 1.1fr 1.1fr}
+  @media(max-width:560px){.trial-row3{grid-template-columns:1fr}}
+
+  /* 방 만들기 창 우리 광고 */
+  .modal-box .btns{align-items:stretch}
+  .modal-ad{flex:1;min-width:170px;display:flex;flex-direction:column;justify-content:center;gap:1px;
+    background:linear-gradient(92deg,rgba(254,229,0,.18),rgba(199,146,255,.14));
+    border:1px solid rgba(254,229,0,.55);border-radius:14px;padding:7px 13px;text-decoration:none}
+  .modal-ad:hover{border-color:#fee500}
+  .modal-ad-tag{font-size:9px;font-weight:900;letter-spacing:.14em;color:#fee500}
+  .modal-ad-main{font-size:14px;font-weight:900;color:#fff;line-height:1.15}
+  .modal-ad-sub{font-size:11px;font-weight:700;color:#c6cdf5;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .modal-ad img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+  .modal-ad.has-img{padding:0;overflow:hidden}
+
+  /* 광고 칸 규격: 프로그램과 동일 182x49 */
+  .modal-ad{flex:none;width:182px;height:49px;align-self:center;margin-left:auto}
+
+  .trial-lang-note{color:#fee500!important;font-weight:800;font-size:14.5px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand" style="display:flex;align-items:center;gap:10px"><svg viewBox="165 135 320 240" style="height:30px;width:auto;vertical-align:middle" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="in1c0"><polygon points="60 2.0 580 -232.0 580 110.0 60 344.0"/></clipPath><clipPath id="in1c1"><polygon points="60 344.0 580 110.0 580 126.0 60 360.0"/></clipPath><clipPath id="in1c2"><polygon points="60 360.0 580 126.0 580 200.0 60 434.0"/></clipPath><clipPath id="in1c3"><polygon points="60 434.0 580 200.0 580 216.0 60 450.0"/></clipPath><clipPath id="in1c4"><polygon points="60 450.0 580 216.0 580 568.0 60 802.0"/></clipPath></defs>
+<g clip-path="url(#in1c0)" transform="translate(14 0)"><path d="M310.7 319.1 Q310.7 339.0 296.2 350.6 Q281.8 362.1 256.1 362.1 Q231.4 362.1 214.1 353.7 L214.1 328.5 Q223.6 332.7 234.9 336.2 Q246.3 339.6 258.1 339.6 Q271.5 339.6 277.8 334.4 Q284.1 329.1 284.1 320.5 Q284.1 311.1 276.1 305.6 Q268.1 300.1 252.8 293.7 Q243.5 289.6 235.1 284.2 Q226.7 278.7 221.3 270.3 Q215.8 261.9 215.8 248.9 Q215.8 229.6 229.4 218.8 Q242.9 207.9 265.6 207.9 Q277.6 207.9 288.0 210.5 Q298.4 213.0 308.9 217.6 L300.2 239.2 Q290.8 235.2 282.3 232.9 Q273.8 230.7 264.8 230.7 Q253.9 230.7 248.2 235.6 Q242.5 240.5 242.5 248.3 Q242.5 254.6 245.6 258.8 Q248.8 263.0 255.4 266.6 Q262.0 270.1 272.5 274.8 Q284.5 280.0 293.1 285.7 Q301.7 291.3 306.2 299.3 Q310.7 307.3 310.7 319.1 Z M392.9 360.0 L366.0 360.0 L366.0 232.8 L322.9 232.8 L322.9 210.0 L435.9 210.0 L435.9 232.8 L392.9 232.8 L392.9 360.0 Z" fill="#ffffff"/></g><g clip-path="url(#in1c1)" transform="translate(0 0)"><path d="M310.7 319.1 Q310.7 339.0 296.2 350.6 Q281.8 362.1 256.1 362.1 Q231.4 362.1 214.1 353.7 L214.1 328.5 Q223.6 332.7 234.9 336.2 Q246.3 339.6 258.1 339.6 Q271.5 339.6 277.8 334.4 Q284.1 329.1 284.1 320.5 Q284.1 311.1 276.1 305.6 Q268.1 300.1 252.8 293.7 Q243.5 289.6 235.1 284.2 Q226.7 278.7 221.3 270.3 Q215.8 261.9 215.8 248.9 Q215.8 229.6 229.4 218.8 Q242.9 207.9 265.6 207.9 Q277.6 207.9 288.0 210.5 Q298.4 213.0 308.9 217.6 L300.2 239.2 Q290.8 235.2 282.3 232.9 Q273.8 230.7 264.8 230.7 Q253.9 230.7 248.2 235.6 Q242.5 240.5 242.5 248.3 Q242.5 254.6 245.6 258.8 Q248.8 263.0 255.4 266.6 Q262.0 270.1 272.5 274.8 Q284.5 280.0 293.1 285.7 Q301.7 291.3 306.2 299.3 Q310.7 307.3 310.7 319.1 Z M392.9 360.0 L366.0 360.0 L366.0 232.8 L322.9 232.8 L322.9 210.0 L435.9 210.0 L435.9 232.8 L392.9 232.8 L392.9 360.0 Z" fill="#ffffff"/></g><g clip-path="url(#in1c2)" transform="translate(14 0)"><path d="M310.7 319.1 Q310.7 339.0 296.2 350.6 Q281.8 362.1 256.1 362.1 Q231.4 362.1 214.1 353.7 L214.1 328.5 Q223.6 332.7 234.9 336.2 Q246.3 339.6 258.1 339.6 Q271.5 339.6 277.8 334.4 Q284.1 329.1 284.1 320.5 Q284.1 311.1 276.1 305.6 Q268.1 300.1 252.8 293.7 Q243.5 289.6 235.1 284.2 Q226.7 278.7 221.3 270.3 Q215.8 261.9 215.8 248.9 Q215.8 229.6 229.4 218.8 Q242.9 207.9 265.6 207.9 Q277.6 207.9 288.0 210.5 Q298.4 213.0 308.9 217.6 L300.2 239.2 Q290.8 235.2 282.3 232.9 Q273.8 230.7 264.8 230.7 Q253.9 230.7 248.2 235.6 Q242.5 240.5 242.5 248.3 Q242.5 254.6 245.6 258.8 Q248.8 263.0 255.4 266.6 Q262.0 270.1 272.5 274.8 Q284.5 280.0 293.1 285.7 Q301.7 291.3 306.2 299.3 Q310.7 307.3 310.7 319.1 Z M392.9 360.0 L366.0 360.0 L366.0 232.8 L322.9 232.8 L322.9 210.0 L435.9 210.0 L435.9 232.8 L392.9 232.8 L392.9 360.0 Z" fill="#ffffff"/></g></svg><span style="font-family:Georgia,serif;font-weight:400">st. Hadoong</span></div>
+    <nav>
+      <span style="display:flex;gap:6px;align-items:center">
+        <button class="lang-btn" data-lang="ko" style="background:none;border:0;color:#fff;cursor:pointer;font:inherit;font-weight:800;padding:0">한국어</button>
+        <span style="color:#8a8f98">|</span>
+        <button class="lang-btn" data-lang="ja" style="background:none;border:0;color:#c7ccd6;cursor:pointer;font:inherit;padding:0">日本語</button>
+        <span style="color:#8a8f98">|</span>
+        <button class="lang-btn" data-lang="en" style="background:none;border:0;color:#c7ccd6;cursor:pointer;font:inherit;padding:0">English</button>
+      </span>
+      <a href="#about" data-tab-link="about" data-i18n="tabAbout">소개</a>
+      <a href="#apps" data-tab-link="apps" data-i18n="navApps">프로그램</a>
+      <a href="#trial" data-tab-link="trial" data-i18n="navTrial">#14일 체험단 모집하기!</a>
+      <a href="#ads" data-tab-link="ads" data-i18n="navAds">광고문의</a>
+      <a href="mailto:hadoongstudio@gmail.com" data-i18n="navContact">문의</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div style="margin-bottom:28px"><svg viewBox="165 135 320 240" style="height:64px;width:auto;vertical-align:middle" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="in2c0"><polygon points="60 2.0 580 -232.0 580 110.0 60 344.0"/></clipPath><clipPath id="in2c1"><polygon points="60 344.0 580 110.0 580 126.0 60 360.0"/></clipPath><clipPath id="in2c2"><polygon points="60 360.0 580 126.0 580 200.0 60 434.0"/></clipPath><clipPath id="in2c3"><polygon points="60 434.0 580 200.0 580 216.0 60 450.0"/></clipPath><clipPath id="in2c4"><polygon points="60 450.0 580 216.0 580 568.0 60 802.0"/></clipPath></defs>
+<g clip-path="url(#in2c0)" transform="translate(14 0)"><path d="M310.7 319.1 Q310.7 339.0 296.2 350.6 Q281.8 362.1 256.1 362.1 Q231.4 362.1 214.1 353.7 L214.1 328.5 Q223.6 332.7 234.9 336.2 Q246.3 339.6 258.1 339.6 Q271.5 339.6 277.8 334.4 Q284.1 329.1 284.1 320.5 Q284.1 311.1 276.1 305.6 Q268.1 300.1 252.8 293.7 Q243.5 289.6 235.1 284.2 Q226.7 278.7 221.3 270.3 Q215.8 261.9 215.8 248.9 Q215.8 229.6 229.4 218.8 Q242.9 207.9 265.6 207.9 Q277.6 207.9 288.0 210.5 Q298.4 213.0 308.9 217.6 L300.2 239.2 Q290.8 235.2 282.3 232.9 Q273.8 230.7 264.8 230.7 Q253.9 230.7 248.2 235.6 Q242.5 240.5 242.5 248.3 Q242.5 254.6 245.6 258.8 Q248.8 263.0 255.4 266.6 Q262.0 270.1 272.5 274.8 Q284.5 280.0 293.1 285.7 Q301.7 291.3 306.2 299.3 Q310.7 307.3 310.7 319.1 Z M392.9 360.0 L366.0 360.0 L366.0 232.8 L322.9 232.8 L322.9 210.0 L435.9 210.0 L435.9 232.8 L392.9 232.8 L392.9 360.0 Z" fill="#ffffff"/></g><g clip-path="url(#in2c1)" transform="translate(0 0)"><path d="M310.7 319.1 Q310.7 339.0 296.2 350.6 Q281.8 362.1 256.1 362.1 Q231.4 362.1 214.1 353.7 L214.1 328.5 Q223.6 332.7 234.9 336.2 Q246.3 339.6 258.1 339.6 Q271.5 339.6 277.8 334.4 Q284.1 329.1 284.1 320.5 Q284.1 311.1 276.1 305.6 Q268.1 300.1 252.8 293.7 Q243.5 289.6 235.1 284.2 Q226.7 278.7 221.3 270.3 Q215.8 261.9 215.8 248.9 Q215.8 229.6 229.4 218.8 Q242.9 207.9 265.6 207.9 Q277.6 207.9 288.0 210.5 Q298.4 213.0 308.9 217.6 L300.2 239.2 Q290.8 235.2 282.3 232.9 Q273.8 230.7 264.8 230.7 Q253.9 230.7 248.2 235.6 Q242.5 240.5 242.5 248.3 Q242.5 254.6 245.6 258.8 Q248.8 263.0 255.4 266.6 Q262.0 270.1 272.5 274.8 Q284.5 280.0 293.1 285.7 Q301.7 291.3 306.2 299.3 Q310.7 307.3 310.7 319.1 Z M392.9 360.0 L366.0 360.0 L366.0 232.8 L322.9 232.8 L322.9 210.0 L435.9 210.0 L435.9 232.8 L392.9 232.8 L392.9 360.0 Z" fill="#ffffff"/></g><g clip-path="url(#in2c2)" transform="translate(14 0)"><path d="M310.7 319.1 Q310.7 339.0 296.2 350.6 Q281.8 362.1 256.1 362.1 Q231.4 362.1 214.1 353.7 L214.1 328.5 Q223.6 332.7 234.9 336.2 Q246.3 339.6 258.1 339.6 Q271.5 339.6 277.8 334.4 Q284.1 329.1 284.1 320.5 Q284.1 311.1 276.1 305.6 Q268.1 300.1 252.8 293.7 Q243.5 289.6 235.1 284.2 Q226.7 278.7 221.3 270.3 Q215.8 261.9 215.8 248.9 Q215.8 229.6 229.4 218.8 Q242.9 207.9 265.6 207.9 Q277.6 207.9 288.0 210.5 Q298.4 213.0 308.9 217.6 L300.2 239.2 Q290.8 235.2 282.3 232.9 Q273.8 230.7 264.8 230.7 Q253.9 230.7 248.2 235.6 Q242.5 240.5 242.5 248.3 Q242.5 254.6 245.6 258.8 Q248.8 263.0 255.4 266.6 Q262.0 270.1 272.5 274.8 Q284.5 280.0 293.1 285.7 Q301.7 291.3 306.2 299.3 Q310.7 307.3 310.7 319.1 Z M392.9 360.0 L366.0 360.0 L366.0 232.8 L322.9 232.8 L322.9 210.0 L435.9 210.0 L435.9 232.8 L392.9 232.8 L392.9 360.0 Z" fill="#ffffff"/></g></svg>
+      <div style="font-family:Georgia,serif;font-size:22px;margin-top:10px;color:#fff">st. Hadoong</div></div>
+    <h1 data-i18n-html="headline">오래가는 건,<br><em>결국 변하지 않는 것.</em></h1>
+    <p class="lead" data-i18n="lead">간단하고, 섬세하게.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" role="tab" data-tab="about" data-i18n="tabAbout">소개</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="apps" data-i18n="navApps">프로그램</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="trial" data-i18n="navTrial">#14일 체험단 모집하기!</button>
+      <button class="tab-btn" type="button" role="tab" data-tab="ads" data-i18n="navAds">광고문의</button>
+    </div>
+  </div>
+</div>
+
+<section id="main">
+  <div class="wrap">
+    <div class="cat tab-panel on" id="about" data-panel="about">
+      <h2 data-i18n="aboutTitle">소개 · About</h2>
+      <div class="info">
+        <h3 data-i18n="aboutHead">하둥스튜디오는, 오래 쓰는 작은 프로그램을 만듭니다.</h3>
+        <p data-i18n-html="aboutLead">복잡한 기능보다,<br>매일 켜도 부담 없는 단순함을 먼저 생각합니다.<br>내 파일은 내 컴퓨터 안에,<br>원본은 건드리지 않고,<br>한 번 사면 오래 쓸 수 있게요.</p>
+        <ul data-i18n-html="aboutList"><li>서버 없이, 내 컴퓨터 안에서 돌아갑니다.</li><li>원본 파일은 이동도 삭제도 하지 않습니다.</li><li>구독 없이, 한 번으로 오래 씁니다.</li></ul>
+        <div class="btns">
+          <button class="mail-btn" type="button" data-tab-link="apps" style="cursor:pointer;font:inherit" data-i18n="aboutBtn">프로그램 보러 가기 →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat tab-panel" data-panel="apps">
+      <h2>Fro. studio, Hadong</h2>
+      <div class="app-icons">
+        <a href="#folderkeeper-row" title="FolderKeeper" aria-label="FolderKeeper"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%22480%22%20height%3D%22480%22%20rx%3D%22112%22%20fill%3D%22%23FEE500%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate%2813%2C72%29%20scale%280.8%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M150%20118%20L150%20394%20L386%20394%20L386%20118%22%20fill%3D%22none%22%20stroke%3D%22%23191919%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M186%2092%20L186%20368%20L422%20368%20L422%2092%22%20fill%3D%22%23fff8c9%22%20stroke%3D%22%23191919%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M222%2066%20L222%20342%20L458%20342%20L458%2066%20Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23191919%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M222%2066%20L244%2066%20L244%20342%20L222%20342%22%20fill%3D%22%23191919%22%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%22356%22%20y%3D%22268%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22175%22%20font-weight%3D%22800%22%20fill%3D%22%23191919%22%20text-anchor%3D%22middle%22%3EF%3C%2Ftext%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E" alt="FolderKeeper"></a>
+      </div>
+      <h2 style="margin-bottom:12px">More Apps.</h2>
+      <div class="featured" id="folderkeeper-row">
+        <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%22480%22%20height%3D%22480%22%20rx%3D%22112%22%20fill%3D%22%23FEE500%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate%2813%2C72%29%20scale%280.8%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M150%20118%20L150%20394%20L386%20394%20L386%20118%22%20fill%3D%22none%22%20stroke%3D%22%23191919%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M186%2092%20L186%20368%20L422%20368%20L422%2092%22%20fill%3D%22%23fff8c9%22%20stroke%3D%22%23191919%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M222%2066%20L222%20342%20L458%20342%20L458%2066%20Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23191919%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M222%2066%20L244%2066%20L244%20342%20L222%20342%22%20fill%3D%22%23191919%22%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%22356%22%20y%3D%22268%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22175%22%20font-weight%3D%22800%22%20fill%3D%22%23191919%22%20text-anchor%3D%22middle%22%3EF%3C%2Ftext%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E" alt="FolderKeeper 로고">
+        <div>
+          <h3>FolderKeeper</h3>
+          <p data-i18n="cardPhrase">폴더는 펼쳐야 보이는 겁니다.</p>
+          <div class="meta">
+            <span class="badge" data-i18n="free">무료</span>
+            <span class="badge light" data-i18n="version">버전 0.3.2</span>
+            <span class="price" data-i18n-html="price">책 3개 무료 · 4개부터 <b>690원</b> 1회</span>
+          </div>
+        </div>
+        <div style="margin-left:auto;display:flex;flex-direction:row;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+          <a class="go" id="downloadBtn" href="https://github.com/hadoongstudio/folderkeeper-updates/releases/download/v0.3.2/FolderKeeper_0.3.2_x64-setup.exe" style="text-decoration:none;text-align:center;background:var(--yellow);color:var(--ink);border:1px solid #e8c900;box-shadow:0 6px 18px rgba(232,201,0,.45)" data-i18n="download">무료 다운로드</a>
+          <a class="go" id="introBtn" href="folderkeeper/" style="text-decoration:none;text-align:center;background:#fff;color:var(--ink);border:1px solid var(--line)" data-i18n="intro">소개 보기 →</a>
+        </div>
+      </div>
+      <div class="spec-row">
+        <span data-i18n-html="specWin"><b>Windows</b> 전용</span>
+        <span data-i18n-html="specLang"><b>3개 언어</b> 한국어 · English · 日本語</span>
+        <span data-i18n-html="specPay">책 <b>3개 무료</b>, 4개부터 690원 1회</span>
+      </div>
+      <div class="soon" data-i18n="soon">새로운 상품 준비중..</div>
+    </div>
+
+    <div class="cat tab-panel" id="ads" data-panel="ads">
+      <h2 data-i18n="adsTitle">광고문의</h2>
+      <div class="info">
+        <h3 data-i18n="adsHead">광고 자리는 딱 하나입니다.</h3>
+        <p data-i18n-html="adsLead">st, Hadoong 에서 만든 모든 프로그램,<br>왼쪽 패널의 그 한 칸에 동시 송출 됩니다.<br>하루 24시간 기준 6만원.</p>
+        <ul data-i18n-html="adsList"><li>광고 자리: 왼쪽 패널 한 칸, 182×49px, 권장 이미지 364×98px</li><li>다른 광고 자리는 없습니다. 딱 이 한 칸만 나갑니다.</li><li>관리 서버가 없어 노출·클릭 통계는 제공하지 않습니다.</li></ul>
+        <p class="need" data-i18n-html="adsNeed"><b>문의할 때 알려주세요.</b> 희망 게시 기간, 광고 이미지 파일, URL, 연락 받으실 전화번호</p>
+        <div class="btns">
+          <a class="mail-btn" href="mailto:hadoongstudio@gmail.com" data-i18n="adsBtn">이메일로 광고 문의하기</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat tab-panel" id="trial" data-panel="trial">
+      <h2 data-i18n="trialTitle">#14일 체험단 모집하기!</h2>
+      <div class="info">
+        <h3 data-i18n="trialHead">누구나 모집방을 만들 수 있어요.</h3>
+        <p data-i18n-html="trialLead">내 프로그램 14일 체험단을 모집해보세요.<br>아래 게시판에서 방을 찾거나, 새 방을 만드세요.</p>
+        <p class="trial-lang-note" data-i18n-html="trialLang">언어 설정이 필요해요.<br>한국어로 해야 한국끼리, 일본어로 해야 일본어끼리, 영어로 해야 영어끼리 보여요.</p>
+        <div class="board-bar">
+          <input id="roomSearch" type="search" placeholder="검색하기" data-i18n-ph="tfSearchPh">
+          <button class="mail-btn" type="button" id="roomOpen" style="cursor:pointer;font:inherit;border:3px solid #111;box-shadow:5px 5px 0 #111" data-i18n="tfMake">방 만들기</button>
+        </div>
+        <div class="board" id="roomBoard"></div>
+        <div class="modal" id="roomModal" role="dialog" aria-modal="true">
+          <div class="modal-box">
+            <button class="modal-close" type="button" id="roomClose" aria-label="닫기">×</button>
+            <h3 data-i18n="tfMakeTitle">방 만들기</h3>
+            <p data-i18n="tfMakeLead">아래를 적으면 게시판에 바로 올라갑니다.</p>
+        <div class="trial-form">
+          <label><span data-i18n="tfLink">오픈채팅방 링크</span><input id="tfLink" type="url" placeholder="https://open.kakao.com/..." data-i18n-ph="tfLinkPh"></label>
+          <label><span data-i18n="tfIntro">소개</span><textarea id="tfIntro" rows="4" placeholder="어떤 프로그램인지, 무엇을 테스트하는지 적어주세요." data-i18n-ph="tfIntroPh"></textarea></label>
+          <div class="trial-row trial-row3">
+            <label><span data-i18n="tfCount">몇 명 모집하나요?</span><input id="tfCount" type="number" min="1" placeholder="예: 20"></label>
+            <label><span data-i18n="tfStart">테스트 시작일</span><input id="tfStart" type="date"></label>
+            <label><span data-i18n="tfEnd">테스트 종료일</span><input id="tfEnd" type="date"></label>
+          </div>
+        </div>
+        <div class="trial-preview">
+          <span class="pv-tag">#14일 체험단 모집하기!</span>
+          <h4 id="pvTitle">모집방 미리보기</h4>
+          <p id="pvIntro">소개를 적으면 여기에 보여요.</p>
+          <p class="pv-meta" id="pvMeta"></p>
+          <p class="pv-meta" id="pvLink"></p>
+        </div>
+        <div class="btns">
+          <button class="mail-btn" type="button" id="tfSend" style="cursor:pointer;font:inherit" data-i18n="tfSend">게시글 등록하기</button>
+          <button class="soon-btn" type="button" id="tfCard" style="cursor:pointer;font:inherit">카드 복사하기</button>
+          <button class="soon-btn" type="button" id="roomClose2" style="cursor:pointer;font:inherit">닫기</button>
+          <a class="modal-ad" href="folderkeeper/" aria-label="FolderKeeper 소개 보기">
+            <span class="modal-ad-tag">AD</span>
+            <span class="modal-ad-main">FolderKeeper</span>
+            <span class="modal-ad-sub">폴더는 펼쳐야 보이는 겁니다 · 무료 다운로드</span>
+          </a>
+        </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat tab-panel" data-panel="apps">
+      <h2 data-i18n="updates">업데이트 내역</h2>
+      <div class="updates">
+        <div class="update">
+          <span class="ver">FolderKeeper 0.3.2</span>
+          <span class="date">2026-12-15</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© st. Hadoong</span>
+    <span><a href="mailto:hadoongstudio@gmail.com">hadoongstudio@gmail.com</a></span>
+  </div>
+</footer>
+
+
+<script>
+const I18N={
+ko:{navApps:"프로그램",navAds:"광고문의",navTrial:"#14일 체험단 모집하기!",navContact:"문의",headline:"오래가는 건,<br><em>결국 변하지 않는 것.</em>",lead:"간단하고, 섬세하게.",cardPhrase:"폴더는 펼쳐야 보이는 겁니다.",cardSub:"내 것 그대로 · 오프라인에서도 · 원본은 건드리지 않아요",free:"무료",version:"버전 0.3.2",price:"책 3개 무료 · 4개부터 <b>690원</b> 1회",download:"무료 다운로드",intro:"소개 보기 →",specWin:"<b>Windows</b> 전용",specLang:"<b>3개 언어</b> 한국어 · English · 日本語",specPay:"책 <b>3개 무료</b>, 4개부터 690원 1회",moreApps:"More Apps · 더 많은 프로그램",soon:"새로운 상품 준비중..",updates:"업데이트 내역",adsTitle:"광고문의",adsHead:"광고 자리는 딱 하나입니다.",adsLead:"st, Hadoong 에서 만든 모든 프로그램,<br>왼쪽 패널의 그 한 칸에 동시 송출 됩니다.<br>하루 24시간 기준 6만원.",adsList:"<li>광고 자리: 왼쪽 패널 한 칸, 182×49px, 권장 이미지 364×98px</li><li>다른 광고 자리는 없습니다. 딱 이 한 칸만 나갑니다.</li><li>관리 서버가 없어 노출·클릭 통계는 제공하지 않습니다.</li>",adsNeed:"<b>문의할 때 알려주세요.</b> 희망 게시 기간, 광고 이미지 파일, URL, 연락 받으실 전화번호",adsBtn:"이메일로 광고 문의하기",trialTitle:"#14일 체험단 모집하기!",trialHead:"누구나 모집방을 만들 수 있어요.",trialLead:"내 프로그램 14일 체험단을 모집해보세요.<br>아래 게시판에서 방을 찾거나, 새 방을 만드세요.",trialLang:"언어 설정이 필요해요.<br>한국어로 해야 한국끼리, 일본어로 해야 일본어끼리, 영어로 해야 영어끼리 보여요.",trialBtn1:"오픈채팅방 (준비 중)",trialBtn2:"네이버 라인 (준비 중)",trialNote:"신청하면 이메일로 내용이 보내지고, 확인 후 모집방이 올라갑니다.",tfLink:"오픈채팅방 링크",tfLinkPh:"https://open.kakao.com/...",tfIntro:"소개",tfIntroPh:"어떤 프로그램인지, 무엇을 테스트하는지 적어주세요.",tfCount:"몇 명 모집하나요?",tfStart:"테스트 시작일",tfEnd:"테스트 종료일",tfSend:"게시글 등록하기",tfCopy:"내용 복사하기",tabAbout:"소개",aboutTitle:"소개 · About",aboutHead:"하둥스튜디오는, 오래 쓰는 작은 프로그램을 만듭니다.",aboutLead:"복잡한 기능보다,<br>매일 켜도 부담 없는 단순함을 먼저 생각합니다.<br>내 파일은 내 컴퓨터 안에,<br>원본은 건드리지 않고,<br>한 번 사면 오래 쓸 수 있게요.",aboutList:"<li>서버 없이, 내 컴퓨터 안에서 돌아갑니다.</li><li>원본 파일은 이동도 삭제도 하지 않습니다.</li><li>구독 없이, 한 번으로 오래 씁니다.</li>",aboutBtn:"프로그램 보러 가기 →"},
+ja:{navApps:"プログラム",navAds:"広告のお問い合わせ",navTrial:"14日体験団 募集！",navContact:"お問い合わせ",headline:"長く続くものは、<br><em>結局、変わらないもの。</em>",lead:"シンプルに、繊細に。",cardPhrase:"フォルダは、開いてこそ見えるものです。",cardSub:"自分のものはそのまま · オフラインでも · 原本には触れません",free:"無料",version:"バージョン 0.3.2",price:"本3冊まで無料 · 4冊目から<b>100円</b>買い切り",download:"無料ダウンロード",intro:"紹介を見る →",specWin:"<b>Windows</b> 専用",specLang:"<b>3言語</b> 한국어 · English · 日本語",specPay:"本<b>3冊まで無料</b>、4冊目から100円買い切り",moreApps:"More Apps · 他のプログラム",soon:"新しい商品を準備中..",updates:"アップデート履歴",adsTitle:"広告のお問い合わせ",adsHead:"広告枠は、たった1つだけです。",adsLead:"st, Hadoong のすべてのプログラム、<br>左パネルのその1枠に同時掲載されます。<br>1日24時間で60,000ウォン。",adsList:"<li>掲載場所: 左パネルの1枠、182×49px、推奨画像 364×98px</li><li>他の広告枠はありません。この1枠だけです。</li><li>管理サーバーがないため、表示・クリック統計は提供しません。</li>",adsNeed:"<b>お問い合わせの際にお知らせください。</b> 希望掲載期間、広告画像ファイル、URL、連絡先電話番号",adsBtn:"メールで広告を問い合わせる",trialTitle:"14日体験団 募集！",trialHead:"誰でも募集ルームを作れます。",trialLead:"自分のプログラムを14日間試してもらう部屋を開きましょう。<br>下の掲示板で部屋を探すか、新しい部屋を作ってください。",trialLang:"言語設定が必要です。<br>日本語なら日本語同士、韓国語なら韓国同士、英語なら英語同士で集まります。",trialBtn1:"オープンチャット（準備中）",trialBtn2:"LINE（準備中）",trialNote:"申請するとメールで内容が送られ、確認後に募集ルームが掲載されます。",tfLink:"オープンチャットリンク",tfLinkPh:"https://open.kakao.com/...",tfIntro:"紹介",tfIntroPh:"どんなプログラムか、何をテストするか書いてください。",tfCount:"何名募集しますか？",tfStart:"テスト開始日",tfEnd:"テスト終了日",tfSend:"投稿する",tfCopy:"内容をコピー",tabAbout:"紹介",aboutTitle:"紹介 · About",aboutHead:"hadoongstudioは、長く使える小さなプログラムを作ります。",aboutLead:"複雑な機能より、<br>毎日開いても負担のないシンプルさを先に考えます。<br>ファイルは自分のパソコンの中に、<br>原本には触れず、<br>一度買えば長く使えるように。",aboutList:"<li>サーバーなしで、自分のパソコンの中で動きます。</li><li>原本ファイルは移動も削除もしません。</li><li>サブスクなしで、一度で長く使えます。</li>",aboutBtn:"プログラムを見る →"},
+en:{navApps:"Apps",navAds:"Advertise",navTrial:"14-Day Trial — Recruiting!",navContact:"Contact",headline:"What lasts is,<br><em>in the end, what does not change.</em>",lead:"Simple, and delicate.",cardPhrase:"Folders are meant to be unfolded.",cardSub:"Your files stay yours · Works offline · Originals untouched",free:"Free",version:"Version 0.3.2",price:"Free for 3 books · <b>$1</b> one-time for more",download:"Free download",intro:"Learn more →",specWin:"<b>Windows</b> only",specLang:"<b>3 languages</b> 한국어 · English · 日本語",specPay:"<b>3 books free</b>, $1 one-time for more",moreApps:"More Apps",soon:"New products coming soon..",updates:"Update history",adsTitle:"Advertise",adsHead:"There is exactly one ad slot.",adsLead:"That one left-panel slot,<br>in every program made by st, Hadoong, all at once.<br>KRW 60,000 for 24 hours.",adsList:"<li>Slot: one left-panel slot, 182×49px; recommended image 364×98px</li><li>No other ad slots. Just this one.</li><li>No management server, so no impression or click statistics.</li>",adsNeed:"<b>Please include:</b> desired period, ad image file, URL, and a phone number we can reach you at.",adsBtn:"Email us about advertising",trialTitle:"14-Day Trial — Recruiting!",trialHead:"Anyone can open a trial room.",trialLead:"Open a room to let people try your program for 14 days.<br>Find a room on the board below, or make a new one.",trialLang:"Language setting matters.<br>Korean rooms for Korean, Japanese for Japanese, English for English.",trialBtn1:"Open chat (coming soon)",trialBtn2:"Naver LINE (coming soon)",trialNote:"Your request is sent by email, and the room goes up after a quick check.",tfLink:"Open chat link",tfLinkPh:"https://open.kakao.com/...",tfIntro:"Introduction",tfIntroPh:"What is your program, and what should testers try?",tfCount:"How many testers?",tfStart:"Test start date",tfEnd:"Test end date",tfSend:"Post it",tfCopy:"Copy details",tabAbout:"About",aboutTitle:"About",aboutHead:"hadoongstudio makes small programs, built to last.",aboutLead:"Simplicity first —<br>programs you can open every day without burden.<br>Your files stay on your computer,<br>originals are never touched,<br>and one purchase lasts.",aboutList:"<li>No server — everything runs on your computer.</li><li>Original files are never moved or deleted.</li><li>No subscription — buy once, use for years.</li>",aboutBtn:"See our programs →"}
+};
+
+/* 광고 연동: 광고 통합관리 프로그램이 게시한 언어별 광고를 그대로 가져온다.
+   유료 광고가 없거나 기간이 지났으면 우리 FolderKeeper 광고가 남는다. */
+const modalAdDefault=document.querySelector(".modal-ad")?document.querySelector(".modal-ad").innerHTML:"";
+async function loadModalAd(lang){
+  const box=document.querySelector(".modal-ad");if(!box)return;
+  const base="https://raw.githubusercontent.com/hadoongstudio/folderkeeper-updates/main/ads";
+  const urls=lang==="ko"?[base+"/ad-ko.json",base+"/ad.json"]:[base+"/ad-"+lang+".json"];
+  for(const u of urls){
+    try{
+      const r=await fetch(u,{cache:"no-cache"});if(!r.ok)continue;
+      const ad=await r.json();
+      const now=Date.now(),st=Date.parse(ad.start||""),en=Date.parse(ad.end||"");
+      if(!ad.image||isNaN(st)||isNaN(en)||now<st||now>en)continue;
+      box.href=ad.url||"#";box.target="_blank";box.rel="noopener";
+      box.classList.add("has-img");
+      box.innerHTML='<img src="'+ad.image+'" alt="'+(ad.alt||"광고")+'">';
+      return;
+    }catch(e){}
+  }
+  box.classList.remove("has-img");box.removeAttribute("target");
+  box.href="folderkeeper/";box.innerHTML=modalAdDefault;
+}
+let currentLang="ko";
+function setLang(lang){
+  currentLang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=I18N[lang][el.dataset.i18n]; if(v) el.textContent=v;});
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{const v=I18N[lang][el.dataset.i18nHtml]; if(v) el.innerHTML=v;});
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{const v=I18N[lang][el.dataset.i18nPh]; if(v) el.placeholder=v;});
+  document.querySelectorAll(".lang-btn").forEach(b=>{
+    b.style.color=b.dataset.lang===lang?"#fff":"#c7ccd6";
+    b.style.fontWeight=b.dataset.lang===lang?"800":"400";
+  });
+  const intro=document.getElementById("introBtn");
+  if(intro){intro.href="folderkeeper/?lang="+lang;}
+  document.documentElement.lang=lang;
+  loadModalAd(lang);
+  if(typeof renderBoard==="function")renderBoard(document.getElementById("roomSearch").value.trim(),1);
+}
+document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+function setTab(name){
+  document.querySelectorAll(".tab-btn").forEach(b=>{
+    b.classList.toggle("active", b.dataset.tab===name);
+    b.setAttribute("aria-selected", b.dataset.tab===name ? "true" : "false");
+  });
+  document.querySelectorAll(".tab-panel").forEach(el=>el.classList.toggle("on", el.dataset.panel===name));
+  history.replaceState(null, "", "#" + name);
+}
+document.querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+document.querySelectorAll("[data-tab-link]").forEach(el=>el.addEventListener("click",e=>{
+  e.preventDefault(); setTab(el.dataset.tabLink);
+  document.getElementById("main").scrollIntoView({behavior:"smooth"});
+}));
+const startTab = location.hash.replace("#","");
+setTab(["about","apps","trial","ads"].includes(startTab)?startTab:"trial");
+
+const tfIds=["tfLink","tfIntro","tfCount","tfStart","tfEnd"];
+function tfText(){
+  const v=id=>document.getElementById(id).value.trim();
+  return ["#14일 체험단 모집하기!","오픈채팅방 링크: "+v("tfLink"),"소개: "+v("tfIntro"),"모집 인원: "+v("tfCount")+"명","테스트 기간: "+v("tfStart")+" ~ "+v("tfEnd")].join("\n");
+}
+function tfPreview(){
+  const v=id=>document.getElementById(id).value.trim();
+  document.getElementById("pvIntro").textContent=v("tfIntro")||"소개를 적으면 여기에 보여요.";
+  const meta=[];
+  if(v("tfCount")) meta.push(v("tfCount")+"명 모집");
+  if(v("tfStart")||v("tfEnd")) meta.push((v("tfStart")||"?")+" ~ "+(v("tfEnd")||"?")+" 테스트 예정");
+  document.getElementById("pvMeta").textContent=meta.join(" · ");
+  document.getElementById("pvLink").textContent=v("tfLink");
+}
+tfIds.forEach(id=>document.getElementById(id).addEventListener("input",tfPreview));
+document.getElementById("tfSend").addEventListener("click",()=>{
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v("tfLink")||!v("tfIntro")||!v("tfCount")||!v("tfStart")||!v("tfEnd")){alert("링크, 소개, 모집 인원, 테스트 기간을 모두 적어주세요.");return;}
+  const room={intro:v("tfIntro"),count:v("tfCount"),start:v("tfStart"),end:v("tfEnd"),link:v("tfLink"),lang:currentLang};
+  const done=()=>{renderBoard(document.getElementById("roomSearch").value.trim());
+    document.getElementById("roomModal").classList.remove("on");alert("게시글 등록됐어요.");};
+  if(SB_URL&&SB_KEY){
+    sbInsert(room).then(()=>{ROOMS.unshift(room);done();})
+      .catch(()=>alert("등록에 실패했어요. 잠시 후 다시 해주세요."));
+  }else{
+    ROOMS.unshift(room);
+    try{localStorage.setItem("trialRooms",JSON.stringify(ROOMS))}catch(e){}
+    done();
+  }
+});
+
+/* 카드 복사하기: SNS에 올릴 모집 카드 이미지를 만들어 클립보드에 복사 */
+document.getElementById("tfCard").addEventListener("click",async()=>{
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v("tfIntro")){alert("소개를 먼저 적어주세요.");return;}
+  const c=document.createElement("canvas");c.width=1080;c.height=1080;
+  const x=c.getContext("2d");
+  x.fillStyle="#070b1d";x.fillRect(0,0,1080,1080);
+  const glow=(cx,cy,r,col)=>{const g=x.createRadialGradient(cx,cy,40,cx,cy,r);
+    g.addColorStop(0,col);g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,1080,1080);};
+  glow(180,120,620,"rgba(39,67,199,.65)");
+  glow(920,300,560,"rgba(138,43,226,.55)");
+  glow(540,1040,620,"rgba(0,179,164,.45)");
+  x.fillStyle="rgba(255,255,255,.07)";x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=2;
+  x.beginPath();x.roundRect(70,70,940,940,44);x.fill();x.stroke();
+  x.fillStyle="#fee500";x.beginPath();x.roundRect(120,130,430,58,29);x.fill();
+  x.fillStyle="#111";x.font="900 30px sans-serif";x.textAlign="center";
+  x.fillText("#14일 체험단 모집하기!",335,169);
+  x.textAlign="left";x.fillStyle="#ffffff";x.font="900 64px sans-serif";
+  const words=v("tfIntro").split(/\s+/);let line="",yy=310;
+  for(const w of words){
+    if(x.measureText(line+" "+w).width>820&&line){x.fillText(line,120,yy);yy+=86;line=w;}
+    else line=line?line+" "+w:w;
+    if(yy>560)break;
+  }
+  if(line&&yy<=560)x.fillText(line,120,yy);
+  x.fillStyle="#c6cdf5";x.font="700 38px sans-serif";let my=680;
+  if(v("tfCount")){x.fillText(v("tfCount")+"명 모집",120,my);my+=62;}
+  if(v("tfStart")||v("tfEnd")){x.fillText(v("tfStart")+" ~ "+v("tfEnd")+" 테스트",120,my);my+=62;}
+  if(v("tfLink")){x.fillStyle="#fee500";x.font="700 32px sans-serif";x.fillText(v("tfLink"),120,my+16);}
+  x.fillStyle="#9aa5d6";x.font="800 30px sans-serif";x.fillText("st. Hadoong",120,950);
+  c.toBlob(async blob=>{
+    try{
+      await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
+      alert("카드 복사했어요. SNS에 붙여넣으세요.");
+    }catch(e){
+      const a=document.createElement("a");a.download="trial-card.png";
+      a.href=URL.createObjectURL(blob);a.click();
+      alert("복사가 안 돼서 카드 이미지로 내려받았어요.");
+    }
+  },"image/png");
+});
+let ROOMS=[];try{ROOMS=JSON.parse(localStorage.getItem("trialRooms")||"[]")}catch(e){ROOMS=[]}
+const SB_URL="https://erwsfalipomtzpjrpxbl.supabase.co";const SB_KEY="sb_publishable_oOVqto_VKWyLTTKYLUlFbQ_Du-FUNEe"; // Supabase 프로젝트 주소와 공개 키
+async function sbLoad(){
+  if(!SB_URL||!SB_KEY)return;
+  try{
+    const r=await fetch(SB_URL+"/rest/v1/trial_rooms?select=intro,count,start_date,end_date,link,lang&order=created_at.desc",
+      {headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}});
+    if(!r.ok)return;
+    const rows=await r.json();
+    ROOMS=rows.map(x=>({intro:x.intro,count:x.count,start:x.start_date,end:x.end_date,link:x.link,lang:x.lang||"ko"}));
+    renderBoard(document.getElementById("roomSearch").value.trim());
+  }catch(e){}
+}
+async function sbInsert(room){
+  const r=await fetch(SB_URL+"/rest/v1/trial_rooms",{method:"POST",
+    headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
+    body:JSON.stringify({intro:room.intro,count:Number(room.count),start_date:room.start,end_date:room.end,link:room.link,lang:room.lang})});
+  if(!r.ok)throw new Error("insert failed");
+}
+function roomCard(r){
+  const d=document.createElement("div");d.className="room";
+  const tag=document.createElement("span");tag.className="pv-tag";tag.textContent="#14일 체험단 모집하기!";d.appendChild(tag);
+  const h=document.createElement("h4");h.textContent="모집방";d.appendChild(h);
+  const p=document.createElement("p");p.textContent=r.intro;d.appendChild(p);
+  const meta=document.createElement("p");meta.className="pv-meta";
+  meta.textContent=[r.count?r.count+"명 모집":"",(r.start||r.end)?(r.start+" ~ "+r.end+" 테스트 예정"):""].filter(Boolean).join(" · ");
+  d.appendChild(meta);
+  if(r.link){const a=document.createElement("a");a.href=r.link;a.target="_blank";a.rel="noopener";a.textContent="오픈채팅방 들어가기 →";a.style.fontWeight="900";d.appendChild(a);}
+  return d;
+}
+let boardPage=1;const BOARD_PER=10;
+function renderBoard(q,page){
+  const board=document.getElementById("roomBoard");board.innerHTML="";
+  const all=ROOMS.filter(r=>(r.lang||"ko")===currentLang&&(!q||(r.intro+" "+r.link).toLowerCase().includes(q.toLowerCase())));
+  const pages=Math.max(1,Math.ceil(all.length/BOARD_PER));
+  boardPage=Math.min(Math.max(1,page||boardPage),pages);
+  const list=all.slice((boardPage-1)*BOARD_PER,boardPage*BOARD_PER);
+  const table=document.createElement("table");table.className="board-table";
+  table.innerHTML="<thead><tr><th>번호</th><th>제목</th><th>모집</th><th>테스트 기간</th><th>상태</th></tr></thead>";
+  const tbody=document.createElement("tbody");
+  if(!list.length){
+    tbody.innerHTML='<tr class="empty"><td colspan="5">'+(q?"검색 결과가 없어요.":"아직 모집방이 없어요. 첫 방을 만들어보세요.")+"</td></tr>";
+  }else{
+    list.forEach((r,i)=>{
+      const tr=document.createElement("tr");
+      const title=(r.intro||"모집방").split("\n")[0];
+      tr.innerHTML="<td>"+(all.length-((boardPage-1)*BOARD_PER+i))+'</td><td class="title"><a href="'+r.link+'" target="_blank" rel="noopener"></a></td><td>'+r.count+'명</td><td>'+r.start+" ~ "+r.end+'</td><td><span class="board-status">모집중</span></td>';
+      tr.querySelector("a").textContent=title;
+      tbody.appendChild(tr);
+    });
+  }
+  table.appendChild(tbody);board.appendChild(table);
+  const pager=document.createElement("div");pager.className="board-pager";
+  const mk=(label,pg,on,dis)=>{const b=document.createElement("span");b.textContent=label;
+    if(on)b.className="on";if(!dis){b.style.cursor="pointer";b.onclick=()=>renderBoard(q,pg);}else{b.style.opacity=".35";}
+    pager.appendChild(b);};
+  mk("‹",boardPage-1,false,boardPage<=1);
+  for(let i=1;i<=pages;i++)mk(String(i),i,i===boardPage,false);
+  mk("›",boardPage+1,false,boardPage>=pages);
+  board.appendChild(pager);
+}
+renderBoard("");sbLoad();loadModalAd("ko");
+document.getElementById("roomSearch").addEventListener("input",e=>renderBoard(e.target.value.trim(),1));
+const roomModal=document.getElementById("roomModal");
+document.getElementById("roomOpen").addEventListener("click",()=>roomModal.classList.add("on"));
+document.getElementById("roomClose").addEventListener("click",()=>roomModal.classList.remove("on"));
+document.getElementById("roomClose2").addEventListener("click",()=>roomModal.classList.remove("on"));
+roomModal.addEventListener("click",e=>{if(e.target===roomModal)roomModal.classList.remove("on");});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")roomModal.classList.remove("on");});
+
+</script>
+</body>
+</html>

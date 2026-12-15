@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FolderKeeper — hadoongstudio</title>
+<meta name="description" content="FolderKeeper는 카톡처럼 옆으로 펼쳐지는 Windows 폴더 정리 프로그램입니다. hadoongstudio가 만드는 프로그램을 소개합니다.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#FEE500; --ink:#191919; --muted:#5f6672; --line:#e8ebf1;
+    --bg:#e9eff7; --orange:#fa6229;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);background:#eef6fd;line-height:1.65;
+    word-break:keep-all;
+    font-family:"Noto Serif KR","Hamchorom Batang",Georgia,serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  em{font-style:italic}
+
+  header.top{position:sticky;top:0;background:rgba(63,64,66,.95);backdrop-filter:blur(8px);color:#fff;z-index:10}
+  .top-in{display:flex;align-items:center;gap:14px;padding:14px 0}
+  .brand{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  nav{margin-left:auto;display:flex;gap:20px;font-size:14px;color:#c7ccd6;align-items:center}
+  nav a{text-decoration:none}
+  nav a:hover{color:#fff}
+  .nav-cta{background:var(--yellow);color:var(--ink)!important;padding:8px 16px;border-radius:999px;font-weight:700}
+  .hero{text-align:center;padding:72px 0 56px;background:#3f4042;color:#fff;
+    font-family:"Noto Serif KR","Hamchorom Batang",Georgia,serif;font-weight:300}
+  .pill{display:inline-block;background:transparent;border:1px solid #6b6c6e;color:#f3efe8;border-radius:999px;
+    padding:5px 16px;font-size:13px;font-weight:700;color:#3c434f;box-shadow:0 2px 10px rgba(25,35,60,.06)}
+  .pill b{color:var(--orange)}
+  h1{font-weight:400;font-size:46px;line-height:1.16;letter-spacing:-.035em;margin:22px auto 18px;max-width:760px}
+  h1 .hl{font-style:normal;color:var(--yellow)}
+  .points{display:flex;flex-direction:column;gap:8px;align-items:center;
+    margin:0 auto 30px;padding:0;list-style:none;max-width:860px;font-size:15px;color:#e8e6e1}
+  .points li::before{content:"✓ ";font-weight:800;color:var(--yellow)}
+  .points b{color:#fff}
+  .cta-row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .cta{display:inline-block;background:var(--yellow);color:var(--ink);box-shadow:0 6px 18px rgba(232,201,0,.35);text-decoration:none;
+    padding:15px 30px;border-radius:999px;font-weight:800;font-size:16px}
+  .cta.disabled{background:#c9ced8;cursor:default}
+  .buy-price{margin:14px 0 0;text-align:center}
+  .lang-btn{background:none;border:0;color:#c7ccd6;cursor:pointer;font:inherit;padding:0}
+  .lang-btn.active{color:#fff;font-weight:800}
+  .price{color:#d8d5cf;font-size:14px}
+  .price b{color:#fff;font-size:18px}
+  .hero-note{margin:14px 0 0;font-size:13px;color:#c9c6c0}
+  .shot{max-width:980px;margin:44px auto 0;padding:0 20px}
+  .mock{color:#191919;background:linear-gradient(160deg,#f4f6fa,#e6ebf3);border:1px solid #d6dde8;border-radius:22px;padding:14px;
+    box-shadow:0 40px 80px rgba(0,0,0,.45),0 8px 24px rgba(0,0,0,.25);text-align:left;
+    font-family:"Noto Serif KR","Hamchorom Batang",Georgia,serif}
+  .mock-bar{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #e3e8f0;border-radius:13px;
+    padding:10px 16px;font-size:14px;font-weight:800;box-shadow:0 2px 8px rgba(25,35,60,.05)}
+  .mock-bar img{width:26px;height:26px;border-radius:7px}
+  .mock-bar .dot{width:11px;height:11px;border-radius:50%}
+  .mock-bar .search{margin-left:auto;background:#f1f3f7;color:#9aa1ad;border-radius:999px;
+    padding:5px 18px;font-weight:500;font-size:12.5px}
+  .mock-body{display:flex;gap:12px;margin-top:12px;align-items:stretch}
+  .rail{background:#e8e8e8;border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;gap:11px;align-items:center}
+  .book{width:42px;height:56px;background:linear-gradient(180deg,#fff,#f2f2f2);border:1px solid #ddd;
+    border-radius:4px 10px 10px 4px;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.10);
+    font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#555;padding-left:6px}
+  .book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:4px 0 0 4px;background:#bbb}
+  .book.on{outline:2px solid var(--ink);color:var(--ink)}
+  .book.on::before{background:#fa6229}
+  .panel{background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:16px;width:178px;flex:none;font-size:13px;
+    box-shadow:0 4px 14px rgba(25,35,60,.06)}
+  .panel h4{margin:0 0 9px;font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+  .panel .row{padding:7px 9px;border-radius:9px;display:flex;justify-content:space-between;align-items:center}
+  .panel .row.on{background:#fff3a6;font-weight:800}
+  .badge{background:#eef1f6;color:#5f6672;border-radius:999px;font-size:10.5px;padding:1px 8px;font-weight:700}
+  .cols{display:flex;gap:12px;flex:1;min-width:0}
+  .col{background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:16px;flex:1;min-width:0;font-size:13px;
+    box-shadow:0 4px 14px rgba(25,35,60,.06)}
+  .col h4{margin:0 0 2px;font-size:14px;display:flex;align-items:center;gap:7px}
+  .col h4::before{content:"";width:16px;height:12px;border-radius:3px;background:linear-gradient(180deg,#ffd94d,#f5c400);
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.55)}
+  .col .cnt{color:var(--muted);font-size:11px;margin-bottom:9px}
+  .col .row{padding:7px 9px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .col .row.on{background:#fff3a6;font-weight:800}
+  .col .sec{color:var(--muted);font-size:11px;margin:12px 0 5px;letter-spacing:.03em}
+  .add{border:1.5px dashed #cfd6e2;border-radius:9px;color:#9aa1ad;text-align:center;
+    padding:6px 0;font-size:12px;margin-top:8px}
+  .ext{display:inline-block;border-radius:5px;font-size:9.5px;font-weight:800;padding:1px 5px;margin-right:7px}
+  .xlsx{background:#dff3e4;color:#1c7c3c}.pdf{background:#ffe1e1;color:#c62828}
+  .hwp{background:#e1ecff;color:#2456b8}.jpg{background:#fff0d6;color:#a86a00}
+  .demo-guide{display:flex;justify-content:space-between;align-items:center;gap:14px;
+    max-width:980px;margin:0 auto 12px;padding:0 4px;color:#f3efe8;font-size:14px;text-align:left}
+  .demo-guide b{color:var(--yellow)}
+  .demo-reset{background:transparent;border:1px solid #6b6c6e;color:#f3efe8;border-radius:999px;
+    padding:5px 14px;cursor:pointer;font:inherit;font-size:12.5px;flex:none}
+  .demo-reset:hover{border-color:var(--yellow);color:var(--yellow)}
+  .book,.panel .row,.col .row,.add{cursor:pointer}
+  .panel .row:hover,.col .row:hover{background:#fff8c9}
+  .cols{overflow-x:auto;padding-bottom:4px}
+  .col{min-width:205px}
+  .mock{position:relative}
+  .demo-toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) translateY(8px);
+    background:rgba(25,25,25,.92);color:#fff;border-radius:999px;padding:9px 18px;font-size:13px;
+    opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+  .demo-toast.show{opacity:1;transform:translateX(-50%)}
+  .mock-bar input.search{border:0;outline:0;width:110px;font:inherit}
+  .demo-results{position:absolute;top:58px;right:16px;background:#fff;border:1px solid #e3e8f0;
+    border-radius:13px;box-shadow:0 14px 34px rgba(25,35,60,.18);padding:8px;z-index:5;
+    min-width:240px;max-width:80%;display:none;font-size:13px;color:var(--ink)}
+  .demo-results div{padding:7px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .demo-results div:hover{background:#fff3a6}
+  .demo-results small{color:var(--muted)}
+  .shot-cap{text-align:center;color:#c9c6c0;font-size:12.5px;margin:16px 0 0}
+  @media (max-width:760px){.panel{display:none}.col:last-child{display:none}}
+  .values{background:#3f4042;color:#fff;margin-top:64px}
+  .values .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:56px;padding-bottom:56px}
+  .values h3{margin:0 0 10px;font-size:22px;letter-spacing:-.02em}
+  .values h3 em{font-style:normal;color:var(--yellow)}
+  .values p{margin:0;color:#c7ccd6;font-size:14.5px}
+  @media (max-width:860px){.values .wrap{grid-template-columns:1fr}}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;
+    padding:52px 0 8px}
+  .stats .n{font-size:38px;font-weight:800;letter-spacing:-.03em}
+  .stats .t{color:var(--muted);font-size:13.5px;margin-top:2px}
+
+  section{padding:64px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 36px}
+  h2{font-size:34px;letter-spacing:-.03em;margin:0 0 10px;line-height:1.25}
+  .sub{color:var(--muted);margin:0}
+  .bento{display:grid;grid-template-columns:1fr;gap:16px}
+  .card{background:#f7f9fc;border:1px solid var(--line);border-radius:22px;padding:26px}
+  .card.big{background:#fffbe0}
+  .card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
+  .card p{margin:0;color:#3c434f;font-size:14.5px}
+  .card .mini{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:12px 16px;font-size:13.5px;color:#3c434f}
+  .jobs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .job{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 15px;
+    font-weight:700;font-size:13.5px}
+  .bento .card{display:grid;grid-template-columns:280px 1fr;column-gap:36px;align-items:start}
+  .bento .card h3{margin:0}
+  .bento .card .mini,.bento .card .jobs{grid-column:2}
+
+  .safe{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .safe .card{background:#fff;border-left:5px solid var(--yellow)}
+
+  details{border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:10px;background:#fff}
+  summary{font-weight:700;cursor:pointer}
+  details p{color:#3c434f;font-size:14.5px;margin:10px 0 2px}
+  .final{text-align:center;padding:84px 0 92px;
+    background:linear-gradient(180deg,#eef6fd 0,#fff6bf 100%)}
+  .final .ready{color:var(--muted);font-weight:700;margin:0 0 10px}
+  .final h2{font-size:44px;margin-bottom:14px}
+  .final .sub{margin-bottom:30px;color:#ddd}
+  .final .price{color:var(--muted)}
+  .final .price b{color:var(--ink)}
+  .steps{max-width:560px;margin:34px auto 0;text-align:left;color:#3c434f;font-size:14.5px}
+  .steps li{margin:8px 0}
+
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:28px 0 40px}
+  footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+
+  @media (max-width:860px){
+    h1{font-size:34px}
+    h2{font-size:27px}
+    .final h2{font-size:32px}
+    .bento{grid-template-columns:1fr}
+    .bento .card{grid-template-columns:1fr;row-gap:8px}
+    .bento .card .mini,.bento .card .jobs{grid-column:auto}
+    .card.big{grid-column:span 1}
+    .safe{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .panel{display:none}
+    nav a:not(.nav-cta){display:none}
+  }
+
+  /* ===== Brutal Pop (디자인 5번) ===== */
+  :root{--ink:#111;--muted:#444;--line:#111;--bg:#fee500}
+  body{background:#2b2b30;color:#111;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif}
+  header.top{background:#fff;color:#111;border-bottom:4px solid #111;backdrop-filter:none}
+  header.top svg{filter:invert(1)}
+  nav{color:#111;font-weight:800}
+  nav a:hover{color:#111;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+  .lang-btn{color:#111}.lang-btn.active{color:#111;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+  .nav-cta{background:#fee500;color:#111!important;border:3px solid #111;border-radius:0;box-shadow:4px 4px 0 #111}
+  .hero{background:#2b2b30;color:#fff;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;padding:60px 0 50px}
+  .hero svg{height:66px!important;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.9))}
+  .hero .wrap>div:first-child div{color:#fff!important;font-weight:900!important}
+  h1{font-weight:900;font-size:clamp(40px,6.8vw,76px);line-height:1.02;letter-spacing:-.04em}
+  h1 .hl{background:#111;color:#fee500;padding:0 .14em}
+  .points{color:#111;font-weight:700;gap:12px}
+  .points li{background:#fff;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:10px 20px}
+  .points li::before{color:#111}
+  .points b{color:#111}
+  .cta{background:#111;color:#fee500;border:3px solid #111;border-radius:0;box-shadow:6px 6px 0 #ff5d8f;padding:14px 30px;font-size:16px}
+  .cta:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #ff5d8f}
+  .price{color:#fff;font-weight:700}.price b{color:#fee500}
+  .hero-note{color:#ddd;font-weight:700}
+  .demo-guide{color:#fff;font-weight:700}.demo-guide b{background:#111;color:#fee500;padding:2px 8px}
+  .demo-reset{background:#fff;border:3px solid #111;color:#111;border-radius:0;box-shadow:4px 4px 0 #111;font-weight:800}
+  .mock{border:4px solid #111;border-radius:0;box-shadow:14px 14px 0 #111;background:#f4f6fa}
+  .shot-cap{color:#ddd;font-weight:700}
+  .values{background:#111;color:#fff;border-block:4px solid #111;margin-top:72px}
+  .values h3{font-size:23px;font-weight:900}
+  .values h3 em{color:#fee500}
+  .values p{color:#ddd}
+  .stats{gap:18px;padding:56px 0 12px}
+  .stats>div{background:#fff;border:3.5px solid #111;box-shadow:8px 8px 0 #111;padding:26px 10px}
+  .stats .n{font-weight:900}
+  .stats .t{color:#444;font-weight:700}
+  section{background:#fff;border-top:4px solid #111}
+  h2{font-weight:900;font-size:clamp(28px,4.4vw,46px);letter-spacing:-.035em}
+  .sub{color:#444;font-weight:600}
+  .card{background:#fff;border:3.5px solid #111;border-radius:0;box-shadow:9px 9px 0 #111}
+  .card.big{background:#fff3a6}
+  .card h3{font-size:19px;font-weight:900}
+  .card p{color:#222}
+  .card .mini{background:#fff;border:2.5px solid #111;border-radius:0;color:#111;font-weight:600}
+  .job{background:#fee500;border:2.5px solid #111;border-radius:0;box-shadow:3px 3px 0 #111}
+  .safe .card{border-left:12px solid #111}
+  details{border:3px solid #111;border-radius:0;box-shadow:6px 6px 0 #111;background:#fff}
+  summary{font-weight:900}
+  details p{color:#222}
+  .final{background:#2b2b30;color:#fff;border-top:4px solid #111}
+  .final .ready{display:inline-block;background:#111;color:#fee500;padding:6px 16px;font-weight:900}
+  .final h2{font-size:clamp(34px,5.6vw,60px)}
+  .final .price{color:#fff}.final .price b{color:#fee500}
+  .steps{color:#eee;font-weight:600}
+  footer{background:#111;border-top:4px solid #111;color:#fee500;font-weight:700}
+
+  .sec-head{max-width:980px}
+  .sec-head h2{white-space:nowrap;font-size:min(46px,4.8vw)}
+  section{padding:50px 0}
+  .wrap{max-width:920px}
+
+  /* ===== Aurora Glass (디자인 4번) ===== */
+  body{background:#121830;color:#eef1ff}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(50% 40% at 15% 8%,rgba(39,67,199,.55),transparent 60%),
+               radial-gradient(45% 40% at 85% 22%,rgba(138,43,226,.45),transparent 60%),
+               radial-gradient(42% 36% at 50% 96%,rgba(0,179,164,.4),transparent 60%)}
+  header.top{background:rgba(255,255,255,.06);color:#fff;border-bottom:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px)}
+  header.top svg{filter:drop-shadow(0 0 10px rgba(254,229,0,.4))}
+  nav{color:#c6cdf5}
+  nav a:hover{color:#fff;text-decoration:none}
+  .lang-btn{color:#c6cdf5}.lang-btn.active{color:#fff}
+  .nav-cta{border:0;border-radius:999px;box-shadow:0 10px 30px rgba(254,229,0,.4)}
+  .hero{background:transparent;color:#fff}
+  .hero svg{filter:drop-shadow(0 0 24px rgba(254,229,0,.5))}
+  h1 .hl{background:linear-gradient(92deg,#fee500,#ff9d5c,#c792ff,#6ee7ff);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0}
+  .points li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);box-shadow:none;border-radius:999px;color:#dbe1ff;backdrop-filter:blur(12px)}
+  .points li::before{color:#fee500}
+  .points b{color:#fff}
+  .cta{background:#fee500;color:#111;border:0;border-radius:16px;box-shadow:0 14px 44px rgba(254,229,0,.45)}
+  .price{color:#dbe1ff}.price b{color:#fee500}
+  .hero-note{color:#9aa5d6}
+  .demo-guide{color:#dbe1ff}.demo-guide b{background:transparent;color:#fee500;padding:0}
+  .demo-reset{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;box-shadow:none}
+  .mock{border:1px solid rgba(255,255,255,.25);border-radius:24px;box-shadow:0 36px 90px rgba(0,0,0,.55)}
+  .shot-cap{color:#9aa5d6}
+  .values{background:rgba(255,255,255,.05);border-block:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px)}
+  .values p{color:#b9c1e8}
+  .stats>div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);backdrop-filter:blur(14px)}
+  .stats .t{color:#9aa5d6}
+  section{background:transparent;border-top:1px solid rgba(255,255,255,.14)}
+  .sub{color:#9aa5d6}
+  .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.4);backdrop-filter:blur(14px);color:#eef1ff}
+  .card.big{background:rgba(254,229,0,.12)}
+  .card p{color:#c6cdf5}
+  .card .mini{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;color:#dbe1ff}
+  .job{background:rgba(254,229,0,.16);border:1px solid rgba(254,229,0,.5);border-radius:999px;box-shadow:none;color:#ffe970}
+  .safe .card{border-left:1px solid rgba(255,255,255,.18)}
+  details{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:20px;box-shadow:none;color:#eef1ff}
+  details p{color:#c6cdf5}
+  .final{background:transparent;border-top:1px solid rgba(255,255,255,.14);color:#fff}
+  .final .ready{background:rgba(255,255,255,.1);color:#fee500;border:1px solid rgba(254,229,0,.45);border-radius:999px}
+  .final .sub{color:#9aa5d6}
+  .final .price{color:#dbe1ff}.final .price b{color:#fee500}
+  .steps{color:#c6cdf5}
+  footer{background:transparent;border-top:1px solid rgba(255,255,255,.14);color:#7e89bd}
+
+  /* 오로라 원본 느낌 복원 */
+  .hero{padding:82px 0 62px}
+  .hero svg{height:76px!important}
+  h1{font-size:clamp(42px,7.6vw,88px);line-height:1.05}
+  .points{font-size:17px}
+  .cta{padding:16px 34px;font-size:17px}
+  section{padding:72px 0}
+  h2{font-size:clamp(30px,4.8vw,50px)}
+  .sec-head h2{font-size:min(50px,5vw)}
+  .final h2{font-size:clamp(36px,5.8vw,62px)}
+
+  /* 배경 패턴 제거: 단색 */
+  body::before{display:none}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="../" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:inherit;font-weight:800"><svg viewBox="165 135 320 240" style="height:26px;width:auto;vertical-align:middle" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="fo1c0"><polygon points="60 2.0 580 -232.0 580 110.0 60 344.0"/></clipPath><clipPath id="fo1c1"><polygon points="60 344.0 580 110.0 580 126.0 60 360.0"/></clipPath><clipPath id="fo1c2"><polygon points="60 360.0 580 126.0 580 200.0 60 434.0"/></clipPath><clipPath id="fo1c3"><polygon points="60 434.0 580 200.0 580 216.0 60 450.0"/></clipPath><clipPath id="fo1c4"><polygon points="60 450.0 580 216.0 580 568.0 60 802.0"/></clipPath></defs>
+<g clip-path="url(#fo1c0)" transform="translate(14 0)"><path d="M310.7 319.1 Q310.7 339.0 296.2 350.6 Q281.8 362.1 256.1 362.1 Q231.4 362.1 214.1 353.7 L214.1 328.5 Q223.6 332.7 234.9 336.2 Q246.3 339.6 258.1 339.6 Q271.5 339.6 277.8 334.4 Q284.1 329.1 284.1 320.5 Q284.1 311.1 276.1 305.6 Q268.1 300.1 252.8 293.7 Q243.5 289.6 235.1 284.2 Q226.7 278.7 221.3 270.3 Q215.8 261.9 215.8 248.9 Q215.8 229.6 229.4 218.8 Q242.9 207.9 265.6 207.9 Q277.6 207.9 288.0 210.5 Q298.4 213.0 308.9 217.6 L300.2 239.2 Q290.8 235.2 282.3 232.9 Q273.8 230.7 264.8 230.7 Q253.9 230.7 248.2 235.6 Q242.5 240.5 242.5 248.3 Q242.5 254.6 245.6 258.8 Q248.8 263.0 255.4 266.6 Q262.0 270.1 272.5 274.8 Q284.5 280.0 293.1 285.7 Q301.7 291.3 306.2 299.3 Q310.7 307.3 310.7 319.1 Z M392.9 360.0 L366.0 360.0 L366.0 232.8 L322.9 232.8 L322.9 210.0 L435.9 210.0 L435.9 232.8 L392.9 232.8 L392.9 360.0 Z" fill="#ffffff"/></g><g clip-path="url(#fo1c1)" transform="translate(0 0)"><path d="M310.7 319.1 Q310.7 339.0 296.2 350.6 Q281.8 362.1 256.1 362.1 Q231.4 362.1 214.1 353.7 L214.1 328.5 Q223.6 332.7 234.9 336.2 Q246.3 339.6 258.1 339.6 Q271.5 339.6 277.8 334.4 Q284.1 329.1 284.1 320.5 Q284.1 311.1 276.1 305.6 Q268.1 300.1 252.8 293.7 Q243.5 289.6 235.1 284.2 Q226.7 278.7 221.3 270.3 Q215.8 261.9 215.8 248.9 Q215.8 229.6 229.4 218.8 Q242.9 207.9 265.6 207.9 Q277.6 207.9 288.0 210.5 Q298.4 213.0 308.9 217.6 L300.2 239.2 Q290.8 235.2 282.3 232.9 Q273.8 230.7 264.8 230.7 Q253.9 230.7 248.2 235.6 Q242.5 240.5 242.5 248.3 Q242.5 254.6 245.6 258.8 Q248.8 263.0 255.4 266.6 Q262.0 270.1 272.5 274.8 Q284.5 280.0 293.1 285.7 Q301.7 291.3 306.2 299.3 Q310.7 307.3 310.7 319.1 Z M392.9 360.0 L366.0 360.0 L366.0 232.8 L322.9 232.8 L322.9 210.0 L435.9 210.0 L435.9 232.8 L392.9 232.8 L392.9 360.0 Z" fill="#ffffff"/></g><g clip-path="url(#fo1c2)" transform="translate(14 0)"><path d="M310.7 319.1 Q310.7 339.0 296.2 350.6 Q281.8 362.1 256.1 362.1 Q231.4 362.1 214.1 353.7 L214.1 328.5 Q223.6 332.7 234.9 336.2 Q246.3 339.6 258.1 339.6 Q271.5 339.6 277.8 334.4 Q284.1 329.1 284.1 320.5 Q284.1 311.1 276.1 305.6 Q268.1 300.1 252.8 293.7 Q243.5 289.6 235.1 284.2 Q226.7 278.7 221.3 270.3 Q215.8 261.9 215.8 248.9 Q215.8 229.6 229.4 218.8 Q242.9 207.9 265.6 207.9 Q277.6 207.9 288.0 210.5 Q298.4 213.0 308.9 217.6 L300.2 239.2 Q290.8 235.2 282.3 232.9 Q273.8 230.7 264.8 230.7 Q253.9 230.7 248.2 235.6 Q242.5 240.5 242.5 248.3 Q242.5 254.6 245.6 258.8 Q248.8 263.0 255.4 266.6 Q262.0 270.1 272.5 274.8 Q284.5 280.0 293.1 285.7 Q301.7 291.3 306.2 299.3 Q310.7 307.3 310.7 319.1 Z M392.9 360.0 L366.0 360.0 L366.0 232.8 L322.9 232.8 L322.9 210.0 L435.9 210.0 L435.9 232.8 L392.9 232.8 L392.9 360.0 Z" fill="#ffffff"/></g></svg><span style="font-family:Georgia,serif;font-weight:400">st. Hadoong</span></a>
+    <nav>
+      <span style="display:flex;gap:6px;align-items:center">
+        <button class="lang-btn active" data-lang="ko">한국어</button>
+        <span style="color:#8a8f98">|</span>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <span style="color:#8a8f98">|</span>
+        <button class="lang-btn" data-lang="en">English</button>
+      </span>
+      <a href="#features">기능</a>
+      <a href="#safety">안전</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a class="nav-cta" href="#buy">무료 다운로드</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div style="margin-bottom:6px;text-align:center"><svg viewBox="165 135 320 240" style="height:64px;width:auto;vertical-align:middle" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="in2c0"><polygon points="60 2.0 580 -232.0 580 110.0 60 344.0"/></clipPath><clipPath id="in2c1"><polygon points="60 344.0 580 110.0 580 126.0 60 360.0"/></clipPath><clipPath id="in2c2"><polygon points="60 360.0 580 126.0 580 200.0 60 434.0"/></clipPath><clipPath id="in2c3"><polygon points="60 434.0 580 200.0 580 216.0 60 450.0"/></clipPath><clipPath id="in2c4"><polygon points="60 450.0 580 216.0 580 568.0 60 802.0"/></clipPath></defs>
+<g clip-path="url(#in2c0)" transform="translate(14 0)"><path d="M310.7 319.1 Q310.7 339.0 296.2 350.6 Q281.8 362.1 256.1 362.1 Q231.4 362.1 214.1 353.7 L214.1 328.5 Q223.6 332.7 234.9 336.2 Q246.3 339.6 258.1 339.6 Q271.5 339.6 277.8 334.4 Q284.1 329.1 284.1 320.5 Q284.1 311.1 276.1 305.6 Q268.1 300.1 252.8 293.7 Q243.5 289.6 235.1 284.2 Q226.7 278.7 221.3 270.3 Q215.8 261.9 215.8 248.9 Q215.8 229.6 229.4 218.8 Q242.9 207.9 265.6 207.9 Q277.6 207.9 288.0 210.5 Q298.4 213.0 308.9 217.6 L300.2 239.2 Q290.8 235.2 282.3 232.9 Q273.8 230.7 264.8 230.7 Q253.9 230.7 248.2 235.6 Q242.5 240.5 242.5 248.3 Q242.5 254.6 245.6 258.8 Q248.8 263.0 255.4 266.6 Q262.0 270.1 272.5 274.8 Q284.5 280.0 293.1 285.7 Q301.7 291.3 306.2 299.3 Q310.7 307.3 310.7 319.1 Z M392.9 360.0 L366.0 360.0 L366.0 232.8 L322.9 232.8 L322.9 210.0 L435.9 210.0 L435.9 232.8 L392.9 232.8 L392.9 360.0 Z" fill="#ffffff"/></g><g clip-path="url(#in2c1)" transform="translate(0 0)"><path d="M310.7 319.1 Q310.7 339.0 296.2 350.6 Q281.8 362.1 256.1 362.1 Q231.4 362.1 214.1 353.7 L214.1 328.5 Q223.6 332.7 234.9 336.2 Q246.3 339.6 258.1 339.6 Q271.5 339.6 277.8 334.4 Q284.1 329.1 284.1 320.5 Q284.1 311.1 276.1 305.6 Q268.1 300.1 252.8 293.7 Q243.5 289.6 235.1 284.2 Q226.7 278.7 221.3 270.3 Q215.8 261.9 215.8 248.9 Q215.8 229.6 229.4 218.8 Q242.9 207.9 265.6 207.9 Q277.6 207.9 288.0 210.5 Q298.4 213.0 308.9 217.6 L300.2 239.2 Q290.8 235.2 282.3 232.9 Q273.8 230.7 264.8 230.7 Q253.9 230.7 248.2 235.6 Q242.5 240.5 242.5 248.3 Q242.5 254.6 245.6 258.8 Q248.8 263.0 255.4 266.6 Q262.0 270.1 272.5 274.8 Q284.5 280.0 293.1 285.7 Q301.7 291.3 306.2 299.3 Q310.7 307.3 310.7 319.1 Z M392.9 360.0 L366.0 360.0 L366.0 232.8 L322.9 232.8 L322.9 210.0 L435.9 210.0 L435.9 232.8 L392.9 232.8 L392.9 360.0 Z" fill="#ffffff"/></g><g clip-path="url(#in2c2)" transform="translate(14 0)"><path d="M310.7 319.1 Q310.7 339.0 296.2 350.6 Q281.8 362.1 256.1 362.1 Q231.4 362.1 214.1 353.7 L214.1 328.5 Q223.6 332.7 234.9 336.2 Q246.3 339.6 258.1 339.6 Q271.5 339.6 277.8 334.4 Q284.1 329.1 284.1 320.5 Q284.1 311.1 276.1 305.6 Q268.1 300.1 252.8 293.7 Q243.5 289.6 235.1 284.2 Q226.7 278.7 221.3 270.3 Q215.8 261.9 215.8 248.9 Q215.8 229.6 229.4 218.8 Q242.9 207.9 265.6 207.9 Q277.6 207.9 288.0 210.5 Q298.4 213.0 308.9 217.6 L300.2 239.2 Q290.8 235.2 282.3 232.9 Q273.8 230.7 264.8 230.7 Q253.9 230.7 248.2 235.6 Q242.5 240.5 242.5 248.3 Q242.5 254.6 245.6 258.8 Q248.8 263.0 255.4 266.6 Q262.0 270.1 272.5 274.8 Q284.5 280.0 293.1 285.7 Q301.7 291.3 306.2 299.3 Q310.7 307.3 310.7 319.1 Z M392.9 360.0 L366.0 360.0 L366.0 232.8 L322.9 232.8 L322.9 210.0 L435.9 210.0 L435.9 232.8 L392.9 232.8 L392.9 360.0 Z" fill="#ffffff"/></g></svg>
+      <div style="font-family:Georgia,serif;font-size:22px;margin-top:10px;color:#fff">st. Hadoong</div></div>
+    <h1><em class="hl">펼쳐야 보입니다.</em></h1>
+    <ul class="points">
+      <li><b>폴더는 당신의 것.</b> 지금 구조 그대로 보여줘요.</li>
+      <li><b>내 컴퓨터 안에서.</b> 서버 없이 오프라인으로 돌아가요.</li>
+      <li><b>오래 써도 그대로.</b> 프로그램을 지워도 파일은 남아요.</li>
+    </ul>
+    <div class="cta-row">
+      <a class="cta buy-btn" href="https://github.com/hadoongstudio/folderkeeper-updates/releases/download/v0.3.2/FolderKeeper_0.3.2_x64-setup.exe">무료 다운로드</a>
+    </div>
+    <p class="price buy-price" data-ja="本3冊まで無料 · 4冊目から<b>100円</b>買い切り · Windows用" data-en="Free for up to 3 books · <b>$1</b> one-time for unlimited books · Windows">책 3개까지 무료 · 4개부터 <b>690원</b> 1회 · Windows용</p>
+    <p class="hero-note">한국어 / English / 日本語 · 업데이트는 프로그램 안에서 바로 받아요.</p>
+  </div>
+
+  <div class="shot">
+    <div class="demo-guide"><span id="demoGuide"></span><button class="demo-reset" id="demoReset" type="button">처음부터</button></div>
+    <div class="mock" aria-label="FolderKeeper 화면 예시">
+      <div class="mock-bar"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Crect%20x%3D%2216%22%20y%3D%2216%22%20width%3D%22480%22%20height%3D%22480%22%20rx%3D%22112%22%20fill%3D%22%23FEE500%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate%2813%2C72%29%20scale%280.8%29%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M150%20118%20L150%20394%20L386%20394%20L386%20118%22%20fill%3D%22none%22%20stroke%3D%22%23191919%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M186%2092%20L186%20368%20L422%20368%20L422%2092%22%20fill%3D%22%23fff8c9%22%20stroke%3D%22%23191919%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M222%2066%20L222%20342%20L458%20342%20L458%2066%20Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23191919%22%20stroke-width%3D%2216%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M222%2066%20L244%2066%20L244%20342%20L222%20342%22%20fill%3D%22%23191919%22%2F%3E%0A%20%20%20%20%3Ctext%20x%3D%22356%22%20y%3D%22268%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22175%22%20font-weight%3D%22800%22%20fill%3D%22%23191919%22%20text-anchor%3D%22middle%22%3EF%3C%2Ftext%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E" alt="">FolderKeeper<input class="search" id="demoSearch" type="text" placeholder="검색" autocomplete="off"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span></div>
+      <div class="mock-body">
+        <div class="rail" id="demoRail"></div>
+        <div class="panel" id="demoPanel"></div>
+        <div class="cols" id="demoCols"></div>
+      </div>
+      <div class="demo-results" id="demoResults"></div>
+      <div class="demo-toast" id="demoToast"></div>
+    </div>
+    <p class="shot-cap">직접 눌러보는 교육용 예시입니다. 폴더 이름은 샘플이에요.</p>
+  </div>
+</div>
+
+
+<div class="values">
+  <div class="wrap">
+    <div>
+      <h3 data-ja="フォルダは<em>そのまま。</em>" data-en="Folders, <em>as they are.</em>">폴더는 <em>그대로.</em></h3>
+      <p>FolderKeeper는 내 컴퓨터의 실제 폴더를 그대로 보여줘요. 파일이 밖으로 나가지 않고, 인터넷 없이도 열려요.</p>
+    </div>
+    <div>
+      <h3 data-ja="見える<em>ままに。</em>" data-en="As you <em>see it.</em>">보이는 <em>그대로.</em></h3>
+      <p>책, 즐겨찾기, 바로가기, 직업별 기본 폴더까지. 내 일하는 방식에 맞게 바꿀 수 있어요.</p>
+    </div>
+    <div>
+      <h3 data-ja="長く<em>続くように。</em>" data-en="Made to <em>last.</em>">오래 <em>가도록.</em></h3>
+      <p>특별한 형식이 없어요. 폴더 하나만 복사하면 백업이 끝나고, 프로그램을 지워도 파일은 그대로예요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div><div class="n">3개 무료</div><div class="t">책 · 4개부터 무제한 해제</div></div>
+    <div><div class="n">7가지</div><div class="t">직업별 기본 폴더</div></div>
+    <div><div class="n">16종</div><div class="t">글씨체</div></div>
+    <div><div class="n">3개 언어</div><div class="t">한국어 · English · 日本語</div></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>새로 만들지 않고, 펼치는 겁니다.</h2>
+      <p class="sub">폴더를 새로 만드는 게 아니라, 지금 있는 폴더를 보기 좋게 펼쳐 보여줘요.</p>
+    </div>
+    <div class="bento">
+      <div class="card big">
+        <h3>옆으로 펼쳐지는 폴더</h3>
+        <p data-ja="左のしおりを押すと、フォルダが右へ一段ずつ開きます。フォルダは上、ファイルは下に表示され、どこに何があるか一目でわかります。ダブルクリックでExcelはExcel、文書はそのアプリで開き、直して保存すれば原本がそのまま更新されます。" data-en="Click a bookmark on the left and folders unfold to the right, one column at a time. Folders sit on top, files below, so you see where everything is at a glance. Double-click and a spreadsheet opens in Excel, a document in its own app; edit and save, and the original updates in place.">왼쪽 책갈피를 누르면 폴더가 오른쪽으로 한 칸씩 펼쳐져요. 폴더는 위에, 파일은 아래에 보여서 어디에 뭐가 있는지 한눈에 들어와요. 더블클릭하면 엑셀은 엑셀로, 한글 문서는 한글로 바로 열리고, 고쳐서 저장하면 원본이 그대로 업데이트돼요.</p>
+        <div class="mini">현장 자료 › 2026년 공사 › 견적서.xlsx</div>
+      </div>
+      <div class="card">
+        <h3>책으로 나눠 담기</h3>
+        <p data-ja="仕事用、個人用のように本に分けて収納できます。3冊までは無料、解除すれば無制限です。本ごとに違うフォルダパスも指定できます。" data-en="Organize into books — work, personal, and more. Three books are free; unlock for unlimited books. Each book can have its own folder path.">업무용, 개인용처럼 책으로 나눠 담아요. 책 3개까지는 무료이고, 해제하면 무제한이에요. 책마다 다른 폴더 경로도 지정할 수 있어요.</p>
+      </div>
+      <div class="card">
+        <h3>즐겨찾기와 바로가기</h3>
+        <p data-ja="よく使うフォルダは星で固定し、よく行くサイトはグループごとにまとめて一度に開けます。最近のファイルもすぐ開き直せます。" data-en="Star the folders you use often, group your frequent sites and open them at once, and reopen recent files instantly.">자주 쓰는 폴더는 별로 고정하고, 자주 가는 사이트는 그룹별로 모아 한 번에 열어요. 최근 파일도 바로 다시 열 수 있어요.</p>
+      </div>
+      <div class="card">
+        <h3>끌어다 놓으면 복사</h3>
+        <p data-ja="デスクトップやエクスプローラーからファイルをドラッグすると、そのフォルダへコピーされます。複数を一度に入れることもできます。" data-en="Drag files from your desktop or Explorer and they are copied into that folder — several at once, if you like.">바탕화면이나 탐색기에서 파일을 끌어다 놓으면 그 폴더로 복사돼요. 여러 개를 한 번에 넣을 수도 있어요.</p>
+      </div>
+      <div class="card">
+        <h3>내 취향대로</h3>
+        <p data-ja="言語、フォント16種、文字サイズ、テーマを選べます。起動時には今日の一言が少しだけ表示されます。" data-en="Choose your language, 16 fonts, text size, and theme. On launch, a short quote of the day appears.">언어, 글씨체 16종, 글씨 크기, 테마를 고를 수 있어요. 실행할 때는 오늘의 한마디가 잠깐 떠요.</p>
+      </div>
+      <div class="card big">
+        <h3>직업별 기본 폴더가 준비돼 있어요</h3>
+        <p data-ja="最初に職業を選ぶと、その仕事に合ったフォルダが自動で作られます。間違えても設定で変えられ、変えても既存のフォルダやファイルは消えません。" data-en="Pick your profession on first launch and matching folders are created automatically. Picked wrong? Change it in settings — your existing folders and files are never deleted.">처음 켤 때 직업을 고르면 그 일에 맞는 폴더가 자동으로 만들어져요. 잘못 골랐으면 설정에서 바꿀 수 있고, 바꿔도 기존 폴더와 파일은 지워지지 않아요.</p>
+        <div class="jobs">
+          <span class="job">학생용</span><span class="job">직접 셋팅</span><span class="job">회계사</span>
+          <span class="job">무역</span><span class="job">노무관리</span><span class="job">웹소설 작가</span><span class="job">디자이너</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="safety" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>안전하게만 움직여요.</h2>
+      <p class="sub">파일을 다루는 프로그램이라, 안전 규칙을 먼저 정하고 만들었어요.</p>
+    </div>
+    <div class="safe">
+      <div class="card"><h3>원본은 절대 안 건드려요</h3>
+        <p>드래그해서 넣으면 무조건 복사만 해요. 원래 있던 파일은 이동도, 삭제도 하지 않아요.</p></div>
+      <div class="card"><h3>같은 이름은 물어봐요</h3>
+        <p>같은 이름 파일이 있으면 덮어쓰지 않고, 새 이름으로 저장할지 먼저 물어봐요.</p></div>
+      <div class="card"><h3>삭제는 휴지통으로만</h3>
+        <p>지운 파일은 휴지통으로 가요. 실수로 지워도 휴지통에서 되돌릴 수 있어요.</p></div>
+      <div class="card"><h3>내 폴더 안에서만</h3>
+        <p>지정한 폴더 안에서만 움직여요. 폴더 밖은 건드리지 않고, 프로그램을 지워도 내 파일은 그대로 남아요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>자주 묻는 질문</h2>
+      <p class="sub">궁금한 게 더 있으면 이메일로 물어봐 주세요.</p>
+    </div>
+    <details><summary>인터넷이 없어도 되나요?</summary>
+      <p>네. 폴더 정리는 전부 내 컴퓨터 안에서 돌아가요. 인터넷은 업데이트 확인과 오늘의 한마디를 받아올 때만 조용히 사용해요.</p></details>
+    <details><summary>제 파일이 어딘가로 올라가나요?</summary>
+      <p>아니요. 관리 서버가 없어서 파일이 밖으로 나가지 않아요. 폴더 하나만 복사하면 백업도 끝나요.</p></details>
+    <details><summary>지금 쓰는 폴더를 그대로 쓸 수 있나요?</summary>
+      <p>네. 처음 켤 때 쓰던 폴더를 지정하면 그 구조 그대로 보여줘요. 새로 정리할 필요 없이 바로 시작할 수 있어요.</p></details>
+    <details><summary>프로그램을 지우면 파일도 지워지나요?</summary>
+      <p>아니요. 프로그램만 지워지고, 폴더와 파일은 그대로 남아요.</p></details>
+    <details><summary>실행할 때 뜨는 화면은 뭔가요?</summary>
+      <p data-ja="今日の一言です。起動時に短い言葉が少しだけ表示されます。左パネルには小さな広告欄があります。" data-en="It is a short quote of the day, shown briefly on launch. There is a small ad slot in the left panel.">오늘의 한마디예요. 실행할 때 짧은 문구가 잠깐 떠요. 왼쪽 패널에는 작은 광고 칸이 있어요.</p></details>
+    <details><summary data-ja="本を4冊以上使うには？" data-en="How do I use more than 3 books?">책을 4개 이상 쓰려면 어떻게 하나요?</summary>
+      <p data-ja="100円の買い切り決済のあと、解除コードを入力すると無制限に使えます。決済方法はBOOTHのリンクが用意できるまで、hadoongstudio@gmail.com へお問い合わせください。決済確認後、解除コードをメールで送ります。コード発行後の返金はできませんが、コードが使えない場合は再発行します。" data-en="Pay $1 one-time via Gumroad, then enter the unlock code for unlimited books. Until the payment link is ready, email hadoongstudio@gmail.com. After payment is confirmed, we email your unlock code. No refunds after a code is issued, but if the code does not work, we reissue it.">690원 1회 결제 후 해제 코드를 입력하면 무제한으로 쓸 수 있어요. 결제 방법은 <a href="mailto:hadoongstudio@gmail.com">hadoongstudio@gmail.com</a> 으로 문의해주세요. 결제 확인 후 해제 코드를 이메일로 보내드립니다. 코드 발급 후에는 환불이 안 되지만, 코드가 안 되면 다시 발급해드립니다.</p></details>
+    <details><summary>문의는 어디로 하나요?</summary>
+      <p><a href="mailto:hadoongstudio@gmail.com">hadoongstudio@gmail.com</a> 으로 보내주세요. 프로그램 안의 버그 신고 버튼으로도 같은 주소를 확인할 수 있어요.</p></details>
+  </div>
+</section>
+
+<div class="final" id="buy">
+  <div class="wrap">
+    <h2 data-ja="さあ、開いてみてください。" data-en="Now, unfold it.">이제 <em>펼쳐</em>보세요.</h2>
+    <p class="sub" data-ja="無料でダウンロードして、すぐ使えます。3冊までは決済なしで使えます。" data-en="Download it free and start right away. Up to 3 books need no payment.">무료로 받아서 바로 써보세요. 책 3개까지는 결제 없이 쓸 수 있어요.</p>
+    <div class="cta-row">
+      <a class="cta buy-btn" href="https://github.com/hadoongstudio/folderkeeper-updates/releases/download/v0.3.2/FolderKeeper_0.3.2_x64-setup.exe">무료 다운로드</a>
+    </div>
+    <p class="price buy-price" data-ja="本3冊まで無料 · 4冊目から<b>100円</b>買い切り · Windows用" data-en="Free for up to 3 books · <b>$1</b> one-time for unlimited books · Windows">책 3개까지 무료 · 4개부터 <b>690원</b> 1회 · Windows용</p>
+    <ol class="steps">
+      <li data-ja="無料ダウンロードボタンから、インストーラーをダウンロードします。" data-en="Download the installer with the free download button.">무료 다운로드 버튼으로 설치 파일을 받으세요.</li>
+      <li data-ja="本3冊までは無料です。4冊目からは100円の買い切りで、解除コードを入力すると無制限になります。" data-en="Up to 3 books are free. From the 4th book, a $1 one-time payment and an unlock code give you unlimited books.">책 3개까지는 무료예요. 4개부터는 690원 1회 결제 후 해제 코드를 입력하면 무제한이에요.</li>
+      <li data-ja="決済方法は、BOOTHのリンクが用意できるまでメールでお問い合わせください。決済確認後、解除コードをメールで送ります。コード発行後の返金はできませんが、使えない場合は再発行します。問い合わせ: hadoongstudio@gmail.com" data-en="Until the Gumroad payment link is ready, email us about payment. After payment is confirmed, we email your unlock code. No refunds after a code is issued, but if it does not work, we reissue it. Contact: hadoongstudio@gmail.com">결제 방법은 이메일로 문의해주세요. 결제 확인 후 해제 코드를 이메일로 보내드립니다. 코드 발급 후에는 환불이 안 되지만, 코드가 안 되면 다시 발급해드립니다. 문의: hadoongstudio@gmail.com</li>
+    </ol>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© st. Hadoong — 만드는 프로그램을 카테고리별로 소개하는 곳</span>
+    <span>FolderKeeper 0.3.2 · Windows</span>
+    <span><a href="mailto:hadoongstudio@gmail.com">hadoongstudio@gmail.com</a></span>
+  </div>
+</footer>
+
+
+<script>
+const TEXT = {"하둥스튜디오": ["st. Hadoong", "st. Hadoong"], "기능": ["機能", "Features"], "안전": ["安全性", "Safety"], "자주 묻는 질문": ["よくある質問", "FAQ"], "· 파일 · 문서 정리 프로그램": ["· ファイル・文書整理プログラム", "· File & document organizer"], "펼쳐야 보입니다.": ["開いてこそ、見えます。", "Unfold to see."], "폴더는 당신의 것.": ["フォルダは、あなたのもの。", "Your folders are yours."], "지금 구조 그대로 보여줘요.": ["今の構造のまま表示します。", "Shown just as they are."], "내 컴퓨터 안에서.": ["自分のパソコンの中で。", "On your own computer."], "서버 없이 오프라인으로 돌아가요.": ["サーバーなしでオフライン動作。", "Works offline, no server."], "오래 써도 그대로.": ["長く使っても、そのまま。", "The same, even years later."], "프로그램을 지워도 파일은 남아요.": ["プログラムを消してもファイルは残ります。", "Delete the program, your files stay."], "한국어 / English / 日本語 · 업데이트는 프로그램 안에서 바로 받아요.": ["한국어 / English / 日本語 · アップデートはプログラム内ですぐ受け取れます。", "한국어 / English / 日本語 · Updates arrive right inside the program."], "검색": ["検索", "Search"], "업무": ["仕事", "Work"], "개인": ["個人", "Personal"], "자료": ["資料", "Files"], "바로가기": ["ショートカット", "Shortcuts"], "즐겨찾기": ["お気に入り", "Favorites"], "자주 가는 사이트": ["よく行くサイト", "Frequent sites"], "최근 파일": ["最近のファイル", "Recent files"], "최상위 폴더": ["最上位フォルダ", "Top folders"], "현장 자료": ["現場資料", "Site files"], "견적": ["見積", "Quotes"], "계약": ["契約", "Contracts"], "폴더 3개 · 파일 2개": ["フォルダ3件 · ファイル2件", "3 folders · 2 files"], "하위 폴더": ["サブフォルダ", "Subfolders"], "2026년 공사": ["2026年の工事", "2026 construction"], "사진": ["写真", "Photos"], "도면": ["図面", "Drawings"], "파일": ["ファイル", "Files"], "공정표.xlsx": ["工程表.xlsx", "schedule.xlsx"], "시방서.pdf": ["仕様書.pdf", "spec.pdf"], "+ 폴더 · 파일 추가": ["+ フォルダ・ファイル追加", "+ Add folder · file"], "폴더 2개 · 파일 3개": ["フォルダ2件 · ファイル3件", "2 folders · 3 files"], "1월": ["1月", "January"], "2월": ["2月", "February"], "견적서.xlsx": ["見積書.xlsx", "quote.xlsx"], "보고서.hwp": ["報告書.hwp", "report.hwp"], "현장사진.jpg": ["現場写真.jpg", "site-photo.jpg"], "폴더 1개 · 파일 3개": ["フォルダ1件 · ファイル3件", "1 folder · 3 files"], "주간 보고": ["週間報告", "Weekly reports"], "자재 목록.xlsx": ["資材リスト.xlsx", "materials.xlsx"], "안전 점검.pdf": ["安全点検.pdf", "safety-check.pdf"], "준공 사진.jpg": ["竣工写真.jpg", "completion.jpg"], "직접 눌러보는 교육용 예시입니다. 폴더 이름은 샘플이에요.": ["実際に押せる教育用サンプルです。フォルダ名はサンプルです。", "A hands-on educational sample. Folder names are examples."], "화면 예시입니다. 폴더 이름은 샘플이에요.": ["画面は例です。フォルダ名はサンプルです。", "Screen is an example. Folder names are samples."], "폴더는": ["フォルダは", "Folders are"], "당신의 것.": ["あなたのもの。", "yours."], "FolderKeeper는 내 컴퓨터의 실제 폴더를 그대로 보여줘요. 파일이 밖으로 나가지 않고, 인터넷 없이도 열려요.": ["FolderKeeperは、パソコンの実際のフォルダをそのまま表示します。ファイルが外に出ることはなく、インターネットなしでも開けます。", "FolderKeeper shows your computer's real folders as they are. Nothing leaves your machine, and it opens without the internet."], "정리 방식은": ["整理の仕方は", "Organize"], "내 방식대로.": ["自分のやり方で。", "your way."], "책, 즐겨찾기, 바로가기, 직업별 기본 폴더까지. 내 일하는 방식에 맞게 바꿀 수 있어요.": ["本、お気に入り、ショートカット、職業別フォルダまで。自分の働き方に合わせて変えられます。", "Books, favorites, shortcuts, and profession folders — adjust them to how you work."], "자료는": ["資料は", "Keep your files"], "오래 남게.": ["長く残るように。", "for the long run."], "특별한 형식이 없어요. 폴더 하나만 복사하면 백업이 끝나고, 프로그램을 지워도 파일은 그대로예요.": ["特別な形式はありません。フォルダを1つコピーすればバックアップ完了。プログラムを消してもファイルはそのままです。", "No special format. Copy one folder and your backup is done; delete the program and your files remain."], "7가지": ["7種", "7"], "직업별 기본 폴더": ["職業別フォルダ", "profession folder templates"], "16종": ["16種", "16"], "글씨체": ["フォント", "fonts"], "3개 언어": ["3言語", "3 languages"], "이렇게 펼쳐요.": ["こう開きます。", "This is how it unfolds."], "새로 만들지 않고, 펼치는 겁니다.": ["新しく作るのではなく、開くのです。", "We don't make new folders. We unfold yours."], "폴더를 새로 만드는 게 아니라, 지금 있는 폴더를 보기 좋게 펼쳐 보여줘요.": ["フォルダを新しく作るのではなく、今あるフォルダを見やすく開いて表示します。", "It doesn't create new folders — it unfolds the ones you already have, beautifully."], "옆으로 펼쳐지는 폴더": ["横に開くフォルダ", "Folders that unfold sideways"], "왼쪽 책갈피를 누르면 폴더가 오른쪽으로 한 칸씩 펼쳐져요. 폴더는 위에, 파일은 아래에 보여서 어디에 뭐가 있는지 한눈에 들어와요. 더블클릭하면 엑셀은 엑셀로, 한글 문서는 한글로 바로 열리고, 고쳐서 저장하면 원본이 그대로 업데이트돼요.": ["左のしおりを押すと、フォルダが右へ一段ずつ開きます。フォルダは上、ファイルは下に表示され、どこに何があるか一目でわかります。ダブルクリックでExcelはExcel、文書はそのアプリで開き、直して保存すれば原本がそのまま更新されます。", "Click a bookmark on the left and folders unfold to the right, one column at a time. Folders sit on top, files below, so you see where everything is at a glance. Double-click and a spreadsheet opens in Excel, a document in its own app; edit and save, and the original updates in place."], "현장 자료 › 2026년 공사 › 견적서.xlsx": ["現場資料 › 2026年の工事 › 見積書.xlsx", "Site files › 2026 construction › quote.xlsx"], "즐겨찾기와 바로가기": ["お気に入りとショートカット", "Favorites and shortcuts"], "자주 쓰는 폴더는 별로 고정하고, 자주 가는 사이트는 그룹별로 모아 한 번에 열어요. 최근 파일도 바로 다시 열 수 있어요.": ["よく使うフォルダは星で固定し、よく行くサイトはグループごとにまとめて一度に開けます。最近のファイルもすぐ開き直せます。", "Star the folders you use often, group your frequent sites and open them at once, and reopen recent files instantly."], "끌어다 놓으면 복사": ["ドラッグでコピー", "Drag in to copy"], "바탕화면이나 탐색기에서 파일을 끌어다 놓으면 그 폴더로 복사돼요. 여러 개를 한 번에 넣을 수도 있어요.": ["デスクトップやエクスプローラーからファイルをドラッグすると、そのフォルダへコピーされます。複数を一度に入れることもできます。", "Drag files from your desktop or Explorer and they are copied into that folder — several at once, if you like."], "내 취향대로": ["自分の好みに", "Make it yours"], "언어, 글씨체 16종, 글씨 크기, 테마를 고를 수 있어요. 실행할 때는 오늘의 한마디가 잠깐 떠요.": ["言語、フォント16種、文字サイズ、テーマを選べます。起動時には今日の一言が少しだけ表示されます。", "Choose your language, 16 fonts, text size, and theme. On launch, a short quote of the day appears."], "직업별 기본 폴더가 준비돼 있어요": ["職業別フォルダが用意されています", "Profession folders, ready to go"], "처음 켤 때 직업을 고르면 그 일에 맞는 폴더가 자동으로 만들어져요. 잘못 골랐으면 설정에서 바꿀 수 있고, 바꿔도 기존 폴더와 파일은 지워지지 않아요.": ["最初に職業を選ぶと、その仕事に合ったフォルダが自動で作られます。間違えても設定で変えられ、変えても既存のフォルダやファイルは消えません。", "Pick your profession on first launch and matching folders are created automatically. Picked wrong? Change it in settings — your existing folders and files are never deleted."], "학생용": ["学生用", "Student"], "직접 셋팅": ["自分で設定", "Custom setup"], "회계사": ["会計士", "Accountant"], "무역": ["貿易", "Trade"], "노무관리": ["労務管理", "Labor management"], "웹소설 작가": ["ウェブ小説作家", "Web novelist"], "디자이너": ["デザイナー", "Designer"], "안전하게만 움직여요.": ["安全にだけ動きます。", "It only moves safely."], "파일을 다루는 프로그램이라, 안전 규칙을 먼저 정하고 만들었어요.": ["ファイルを扱うプログラムだから、安全ルールを先に決めて作りました。", "Because it handles your files, the safety rules came first."], "원본은 절대 안 건드려요": ["原本には絶対触れません", "Originals are never touched"], "드래그해서 넣으면 무조건 복사만 해요. 원래 있던 파일은 이동도, 삭제도 하지 않아요.": ["ドラッグで入れると、必ずコピーだけします。元のファイルは移動も削除もしません。", "Dragging in always copies — the original file is never moved or deleted."], "같은 이름은 물어봐요": ["同じ名前は確認します", "Same name? It asks first"], "같은 이름 파일이 있으면 덮어쓰지 않고, 새 이름으로 저장할지 먼저 물어봐요.": ["同じ名前のファイルがあれば上書きせず、新しい名前で保存するか先に聞きます。", "If a file with the same name exists, it never overwrites — it asks whether to save with a new name."], "삭제는 휴지통으로만": ["削除はごみ箱へだけ", "Delete means Recycle Bin only"], "지운 파일은 휴지통으로 가요. 실수로 지워도 휴지통에서 되돌릴 수 있어요.": ["消したファイルはごみ箱へ行きます。間違えてもごみ箱から戻せます。", "Deleted files go to the Recycle Bin, so mistakes can be undone."], "내 폴더 안에서만": ["自分のフォルダの中だけ", "Only inside your folder"], "지정한 폴더 안에서만 움직여요. 폴더 밖은 건드리지 않고, 프로그램을 지워도 내 파일은 그대로 남아요.": ["指定したフォルダの中だけで動きます。フォルダの外には触れず、プログラムを消してもファイルはそのまま残ります。", "It works only inside the folder you designate, never touches anything outside it, and your files remain even if you delete the program."], "궁금한 게 더 있으면 이메일로 물어봐 주세요.": ["もっと知りたいことがあれば、メールで聞いてください。", "More questions? Ask by email."], "인터넷이 없어도 되나요?": ["インターネットがなくても使えますか？", "Does it work without the internet?"], "네. 폴더 정리는 전부 내 컴퓨터 안에서 돌아가요. 인터넷은 업데이트 확인과 오늘의 한마디를 받아올 때만 조용히 사용해요.": ["はい。フォルダ整理はすべてパソコンの中で動きます。インターネットはアップデート確認と今日の一言を受け取るときだけ、静かに使います。", "Yes. Folder organizing all happens on your computer. The internet is used quietly only to check for updates and fetch the daily quote."], "제 파일이 어딘가로 올라가나요?": ["ファイルがどこかへアップロードされますか？", "Do my files get uploaded anywhere?"], "아니요. 관리 서버가 없어서 파일이 밖으로 나가지 않아요. 폴더 하나만 복사하면 백업도 끝나요.": ["いいえ。管理サーバーがないので、ファイルが外に出ることはありません。フォルダを1つコピーすればバックアップも完了です。", "No. There is no management server, so your files never leave your computer. Copy one folder and your backup is done."], "지금 쓰는 폴더를 그대로 쓸 수 있나요?": ["今使っているフォルダをそのまま使えますか？", "Can I keep using my current folders?"], "네. 처음 켤 때 쓰던 폴더를 지정하면 그 구조 그대로 보여줘요. 새로 정리할 필요 없이 바로 시작할 수 있어요.": ["はい。最初に使っていたフォルダを指定すれば、その構造のまま表示します。新しく整理し直す必要なく、すぐ始められます。", "Yes. Point it at the folder you already use and it shows that structure as-is. No re-organizing needed — just start."], "프로그램을 지우면 파일도 지워지나요?": ["プログラムを消すとファイルも消えますか？", "If I delete the program, do my files go too?"], "아니요. 프로그램만 지워지고, 폴더와 파일은 그대로 남아요.": ["いいえ。プログラムだけが消え、フォルダとファイルはそのまま残ります。", "No. Only the program is deleted; your folders and files stay exactly as they are."], "실행할 때 뜨는 화면은 뭔가요?": ["起動時に表示される画面は何ですか？", "What is the screen that appears on launch?"], "문의는 어디로 하나요?": ["問い合わせはどこへ？", "Where do I send questions?"], "으로 보내주세요. 프로그램 안의 버그 신고 버튼으로도 같은 주소를 확인할 수 있어요.": ["へ送ってください。プログラム内のバグ報告ボタンでも同じアドレスを確認できます。", "— send it there. The bug-report button inside the program shows the same address."], "이제": ["今こそ", "Now"], "당신의": ["あなたの", "your"], "폴더": ["フォルダ", "folders "], "가 빛날 시간이에요.": ["が輝く時間です。", "get to shine."], "© st. Hadoong — 만드는 프로그램을 카테고리별로 소개하는 곳": ["© st. Hadoong — 作るプログラムをカテゴリ別に紹介する場所", "© st. Hadoong — introducing our programs by category"], "무료 다운로드": ["無料ダウンロード", "Free download"], "3개 무료": ["3冊まで無料", "3 free"], "책 · 4개부터 무제한 해제": ["本 · 4冊目から無制限", "books · unlimited from the 4th"]};
+const BUY = {
+  ko:{label:"무료 다운로드", href:"https://github.com/hadoongstudio/folderkeeper-updates/releases/download/v0.3.2/FolderKeeper_0.3.2_x64-setup.exe"},
+  ja:{label:"無料ダウンロード", href:"https://github.com/hadoongstudio/folderkeeper-updates/releases/download/v0.3.2/FolderKeeper_0.3.2_x64-setup.exe"},
+  en:{label:"Free download", href:"https://github.com/hadoongstudio/folderkeeper-updates/releases/download/v0.3.2/FolderKeeper_0.3.2_x64-setup.exe"}
+};
+const textNodes = [];
+(function collect(node){
+  node.childNodes.forEach(child=>{
+    if(child.nodeType===3){
+      const raw = child.nodeValue, core = raw.trim();
+      if(core) textNodes.push({node:child, core,
+        lead: raw.slice(0, raw.indexOf(core)),
+        trail: raw.slice(raw.indexOf(core)+core.length)});
+    } else if(child.nodeType===1 && child.tagName!=="SCRIPT" && child.tagName!=="STYLE"
+              && !child.classList.contains("lang-btn") && !child.classList.contains("buy-btn") && !child.hasAttribute("data-ja")){
+      collect(child);
+    }
+  });
+})(document.body);
+const customEls=[...document.querySelectorAll("[data-ja]")].map(el=>({el,ko:el.innerHTML,ja:el.dataset.ja,en:el.dataset.en}));
+function setLang(lang){
+  customEls.forEach(({el,ko,ja,en})=>{el.innerHTML = lang==="ko"?ko:(lang==="ja"?ja:en);});
+  textNodes.forEach(({node,core,lead,trail})=>{
+    const v = lang==="ko" ? core : (TEXT[core] ? TEXT[core][lang==="ja"?0:1] : core);
+    node.nodeValue = lead + v + trail;
+  });
+  document.querySelectorAll(".buy-btn").forEach(btn=>{
+    btn.textContent = BUY[lang].label;
+    btn.href = BUY[lang].href;
+    const ready = BUY[lang].href !== "#";
+    btn.classList.toggle("disabled", !ready);
+    btn.onclick = ready ? null : ()=>false;
+  });
+  if(window.renderDemo)window.renderDemo(lang);
+  document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active", b.dataset.lang===lang));
+  document.documentElement.lang = lang;
+}
+document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+const startLang = new URLSearchParams(location.search).get("lang");
+if(startLang && BUY[startLang]) setLang(startLang);
+</script>
+
+<script>
+(function(){
+const F=(n,f,c)=>({n,f:f||[],c:c||[]});
+const BOOKS=[
+ {name:"업무",tops:[
+  F("현장 자료",["공정표.xlsx","시방서.pdf"],[
+    F("2026년 공사",["견적서.xlsx","보고서.hwp","현장사진.jpg"],[
+      F("1월",["자재 목록.xlsx","안전 점검.pdf","준공 사진.jpg"],[F("주간 보고",["1주차 보고.hwp","2주차 보고.hwp"])]),
+      F("2월",["기성 청구.xlsx","검측 사진.jpg"],[F("주간 보고",["1주차 보고.hwp"])])]),
+    F("사진",["전경.jpg","배근 사진.jpg"],[F("2025년",["준공 전.jpg"]),F("2026년",["기초 공사.jpg"])]),
+    F("도면",["평면도.pdf","구조도.pdf"],[F("최종본",["평면도 최종.pdf"])])]),
+  F("견적",["견적서 양식.xlsx"],[
+    F("2026년",["A현장 견적.xlsx","B현장 견적.xlsx"],[F("제출본",["A현장 제출본.pdf"])]),
+    F("2025년",["C현장 견적.xlsx"])]),
+  F("계약",["계약서 양식.hwp"],[
+    F("진행 중",["A현장 계약서.pdf"],[F("변경 계약",["1차 변경.pdf"])]),
+    F("완료",["지난 계약서.pdf"])])]},
+ {name:"개인",tops:[
+  F("사진",["가족사진.jpg"],[
+    F("여행",["바다.jpg","산.jpg"],[F("제주",["한라산.jpg","바다 사진.jpg"])]),
+    F("가족",["생일.jpg","명절.jpg"])]),
+  F("문서",["이력서.hwp"],[
+    F("증명서",["졸업증명서.pdf","자격증.pdf"]),
+    F("영수증",["가전 영수증.jpg"])])]},
+ {name:"자료",tops:[
+  F("공부",["메모.txt"],[
+    F("자격증",["기출문제.pdf","요약 노트.hwp"],[F("실기",["실기 연습.xlsx"])]),
+    F("어학",["단어장.xlsx"])]),
+  F("음악",["좋아하는 곡.mp3"],[F("플레이리스트",["출근길.mp3","운동.mp3"])])]}
+];
+const L={
+ ko:{short:"바로가기",fav:"즐겨찾기",sites:"자주 가는 사이트",recent:"최근 파일",tops:"최상위 폴더",
+  sub:"하위 폴더",files:"파일",add:"+ 폴더 · 파일 추가",search:"검색",reset:"처음부터",
+  cnt:(a,b)=>"폴더 "+a+"개 · 파일 "+b+"개",
+  guide:"<b>교육용 예시</b> · 책과 폴더를 직접 눌러보세요. 오른쪽으로 한 칸씩 펼쳐져요.",
+  file:t=>"실제 프로그램에서는 "+t+" 파일이 원래 앱으로 열려요.",
+  addMsg:"실제 프로그램에서는 여기서 폴더를 만들거나, 파일을 끌어다 놓아 복사해요.",
+  favMsg:"즐겨찾기한 폴더가 여기 모여요.",sitesMsg:"자주 가는 사이트를 그룹별로 모아 한 번에 열어요.",
+  recentMsg:"최근에 연 파일을 바로 다시 열 수 있어요.",none:"찾는 폴더나 파일이 없어요."},
+ ja:{short:"ショートカット",fav:"お気に入り",sites:"よく行くサイト",recent:"最近のファイル",tops:"トップフォルダ",
+  sub:"サブフォルダ",files:"ファイル",add:"+ フォルダ・ファイル追加",search:"検索",reset:"最初から",
+  cnt:(a,b)=>"フォルダ "+a+"個 · ファイル "+b+"個",
+  guide:"<b>教育用サンプル</b> · 本とフォルダを押してみてください。右へ一段ずつ開きます。",
+  file:t=>"実際のプログラムでは "+t+" が元のアプリで開きます。",
+  addMsg:"実際のプログラムではここでフォルダを作ったり、ファイルをドラッグしてコピーします。",
+  favMsg:"お気に入りのフォルダがここに集まります。",sitesMsg:"よく行くサイトをグループごとにまとめて開けます。",
+  recentMsg:"最近開いたファイルをすぐ開き直せます。",none:"見つかりませんでした。"},
+ en:{short:"Shortcuts",fav:"Favorites",sites:"Frequent sites",recent:"Recent files",tops:"Top folders",
+  sub:"Subfolders",files:"Files",add:"+ Add folder · file",search:"Search",reset:"Start over",
+  cnt:(a,b)=>a+" folders · "+b+" files",
+  guide:"<b>Educational sample</b> · Click the books and folders. They unfold to the right, one column at a time.",
+  file:t=>"In the real app, "+t+" opens in its own program.",
+  addMsg:"In the real app, you create folders here or drag files in to copy them.",
+  favMsg:"Your favorite folders gather here.",sitesMsg:"Group frequent sites and open them at once.",
+  recentMsg:"Reopen files you used recently.",none:"No matching folder or file."}
+};
+let lang="ko",book=0,path=[BOOKS[0].tops[0],BOOKS[0].tops[0].c[0],BOOKS[0].tops[0].c[0].c[0]],toastTimer=null;
+const $=id=>document.getElementById(id);
+const extCls=n=>{const e=n.split(".").pop().toLowerCase();return e==="xlsx"?"xlsx":e==="pdf"?"pdf":e==="hwp"?"hwp":"jpg"};
+const extTxt=n=>n.split(".").pop().toUpperCase();
+const total=node=>node.f.length+node.c.reduce((a,c)=>a+1+total(c),0);
+function toast(msg){const t=$("demoToast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function renderDemo(newLang){
+  if(newLang&&L[newLang])lang=newLang;
+  const t=L[lang];
+  $("demoGuide").innerHTML=t.guide;
+  $("demoReset").textContent=t.reset;
+  $("demoSearch").placeholder=t.search;
+  const rail=$("demoRail");rail.innerHTML="";
+  BOOKS.forEach((b,i)=>{const d=el("div","book"+(i===book?" on":""),b.name);
+    d.onclick=()=>{book=i;path=[b.tops[0]];renderDemo()};rail.appendChild(d)});
+  const panel=$("demoPanel");panel.innerHTML="";
+  panel.appendChild(el("h4",null,t.short));
+  [[t.fav,"4",t.favMsg],[t.sites,"",t.sitesMsg],[t.recent,"",t.recentMsg]].forEach(([name,badge,msg])=>{
+    const r=el("div","row");r.appendChild(el("span",null,name));
+    if(badge)r.appendChild(el("span","badge",badge));
+    r.onclick=()=>toast(msg);panel.appendChild(r)});
+  const h=el("h4",null,t.tops);h.style.marginTop="14px";panel.appendChild(h);
+  BOOKS[book].tops.forEach(top=>{
+    const r=el("div","row"+(path[0]===top?" on":""));
+    r.appendChild(el("span",null,top.n));
+    r.appendChild(el("span","badge",String(total(top))));
+    r.onclick=()=>{path=[top];renderDemo()};panel.appendChild(r)});
+  const cols=$("demoCols");cols.innerHTML="";
+  path.forEach((node,i)=>{
+    const col=el("div","col");
+    col.appendChild(el("h4",null,node.n));
+    col.appendChild(el("div","cnt",t.cnt(node.c.length,node.f.length)));
+    if(node.c.length){col.appendChild(el("div","sec",t.sub));
+      node.c.forEach(child=>{
+        const r=el("div","row"+(path[i+1]===child?" on":""),child.n);
+        r.onclick=()=>{path=path.slice(0,i+1).concat([child]);renderDemo()};
+        col.appendChild(r)})}
+    if(node.f.length){col.appendChild(el("div","sec",t.files));
+      node.f.forEach(name=>{
+        const r=el("div","row");
+        r.appendChild(el("span","ext "+extCls(name),extTxt(name)));
+        r.appendChild(document.createTextNode(name));
+        r.onclick=()=>toast(t.file(name));col.appendChild(r)})}
+    const add=el("div","add",t.add);add.onclick=()=>toast(t.addMsg);col.appendChild(add);
+    cols.appendChild(col)});
+  cols.scrollLeft=cols.scrollWidth;
+}
+$("demoReset").onclick=()=>{book=0;path=[BOOKS[0].tops[0],BOOKS[0].tops[0].c[0],BOOKS[0].tops[0].c[0].c[0]];
+  $("demoSearch").value="";$("demoResults").style.display="none";renderDemo()};
+function flatten(){
+  const out=[];
+  BOOKS.forEach((b,bi)=>{const walk=(node,trail)=>{
+    out.push({name:node.n,book:bi,path:trail.concat([node]),file:false});
+    node.f.forEach(f=>out.push({name:f,book:bi,path:trail.concat([node]),file:true}));
+    node.c.forEach(c=>walk(c,trail.concat([node])))};
+    b.tops.forEach(top=>walk(top,[]))});
+  return out;
+}
+$("demoSearch").addEventListener("input",e=>{
+  const q=e.target.value.trim(),box=$("demoResults");
+  if(!q){box.style.display="none";return}
+  const hits=flatten().filter(x=>x.name.toLowerCase().includes(q.toLowerCase())).slice(0,8);
+  box.innerHTML="";
+  if(!hits.length){box.appendChild(el("div",null,L[lang].none))}
+  hits.forEach(hit=>{
+    const d=el("div",null,hit.name+" ");
+    d.appendChild(el("small",null,BOOKS[hit.book].name+" · "+hit.path.map(n=>n.n).join(" / ")));
+    d.onclick=()=>{book=hit.book;path=hit.path.slice();box.style.display="none";
+      e.target.value="";renderDemo();
+      if(hit.file)toast(L[lang].file(hit.name))};
+    box.appendChild(d)});
+  box.style.display="block";
+});
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".demo-results")&&e.target.id!=="demoSearch")
+    $("demoResults").style.display="none"});
+window.renderDemo=renderDemo;
+renderDemo(document.documentElement.lang||"ko");
+})();
+</script>
+</body>
+</html>
