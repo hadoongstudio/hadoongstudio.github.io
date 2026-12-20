@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홈텍스 키퍼 — hadoongstudio</title>
+<meta name="description" content="홈텍스 키퍼는 홈텍스에서 내려받은 매입·매출 텍스트 압축파일을 풀지 않고 그대로 넣으면 자동으로 구분하고 날짜별로 쌓아 주는 Windows 프로그램입니다. 매일 FolderKeeper에 자동 기록되고, 서버 없이 내 PC에서 돌아갑니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{--yellow:#FEE500;--ink:#191919;--muted:#5f6672;--line:#e8ebf1;--soft:#f7f8fa}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{-webkit-font-smoothing:antialiased;margin:0;color:var(--ink);background:#fff;line-height:1.65;
+    word-break:keep-all;overflow-x:hidden;
+    font-family:"Pretendard","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif}
+  a{color:inherit}
+  img,video{max-width:100%}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+  header.top{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);z-index:20}
+  .top-in{display:flex;align-items:center;gap:14px;padding:13px 0}
+  .brand{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+  .brand span{box-shadow:inset 0 -.42em 0 var(--yellow)}
+  nav{margin-left:auto;display:flex;gap:18px;font-size:14px;color:#3c434f;align-items:center;flex-wrap:wrap}
+  nav a{text-decoration:none;white-space:nowrap}
+  nav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--yellow);
+    text-decoration-thickness:3px;text-underline-offset:5px}
+  .langs{color:var(--muted);display:flex;gap:6px;align-items:center}
+  .langs b{color:var(--ink)}
+
+  .hero{padding:72px 0 40px}
+  .hero-icon{width:84px;height:84px;display:block;margin-bottom:26px}
+  .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;
+    padding:6px 18px;font-size:13.5px;font-weight:700;color:#3c434f}
+  .badge b{color:var(--ink);box-shadow:inset 0 -.45em 0 var(--yellow)}
+  h1{font-weight:800;font-size:clamp(38px,6.6vw,64px);line-height:1.16;letter-spacing:-.035em;
+    margin:26px 0 20px;max-width:780px}
+  h1 em{font-style:normal;box-shadow:inset 0 -.42em 0 var(--yellow)}
+  .lead{color:var(--muted);font-size:18px;max-width:700px;margin:0}
+  .benefits{display:flex;gap:12px 38px;flex-wrap:wrap;margin-top:36px;
+    font-size:15.5px;color:#3c434f}
+  .benefits span::before{content:"✓ ";font-weight:800;box-shadow:inset 0 -.45em 0 var(--yellow)}
+  .benefits b{color:var(--ink)}
+
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch;margin-top:8px}
+  .step{border:1px solid var(--line);border-radius:22px;padding:26px 24px;background:#fff}
+  .step .no{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.08em}
+  .step h3{margin:8px 0 8px;font-size:21px;letter-spacing:-.02em}
+  .step h3 em{font-style:normal;box-shadow:inset 0 -.42em 0 var(--yellow)}
+  .step p{margin:0;color:#3c434f;font-size:14.5px}
+  .arrow{align-self:center;font-size:22px;font-weight:800;color:var(--muted)}
+
+  section{padding:64px 0}
+  section.soft{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(26px,4.4vw,36px);letter-spacing:-.03em;line-height:1.3;margin:0 0 14px;font-weight:800}
+  h2 em{font-style:normal;box-shadow:inset 0 -.42em 0 var(--yellow)}
+  .sub{color:var(--muted);font-size:16px;margin:0 0 36px;max-width:680px}
+
+  .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .num{border:1px solid var(--line);border-radius:24px;padding:32px 24px;background:#fff}
+  .num .big{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.12}
+  .num .big em{font-style:normal;box-shadow:inset 0 -.42em 0 var(--yellow)}
+  .num .cap{color:var(--muted);font-size:14.5px;margin-top:10px}
+
+  .features{display:grid;gap:16px}
+  .feature{border:1px solid var(--line);border-radius:24px;padding:30px 32px;background:#fff;
+    display:grid;grid-template-columns:250px 1fr;gap:14px 36px}
+  .feature h3{margin:0;font-size:22px;letter-spacing:-.02em;line-height:1.35}
+  .feature h3 em{font-style:normal;box-shadow:inset 0 -.42em 0 var(--yellow)}
+  .feature p{margin:0;color:#3c434f;font-size:15.5px}
+
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tier{border:1px solid var(--line);border-radius:24px;padding:30px 26px;background:#fff}
+  .tier .price{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+  .tier .price em{font-style:normal;box-shadow:inset 0 -.42em 0 var(--yellow)}
+  .tier ul{margin:18px 0 0;padding:0;list-style:none;color:#3c434f;font-size:15px}
+  .tier li{padding:7px 0;border-top:1px solid var(--line)}
+  .tier li b{color:var(--ink)}
+
+  .faq{display:grid;gap:12px;max-width:760px}
+  details{border:1px solid var(--line);border-radius:18px;padding:20px 24px;background:#fff}
+  details[open]{border-color:var(--yellow)}
+  summary{font-weight:800;font-size:16.5px;cursor:pointer;letter-spacing:-.01em}
+  details p{margin:12px 0 2px;color:#3c434f;font-size:15px}
+
+  .final{padding:92px 0 100px}
+  .final h2{font-size:clamp(34px,5.6vw,54px);margin-bottom:18px;line-height:1.2}
+  .cta{display:inline-block;background:#e8e8e8;color:#777;border:1px solid var(--line);
+    border-radius:999px;padding:16px 40px;font-weight:800;font-size:17px;cursor:default}
+  .cta-note{color:var(--muted);font-size:13.5px;margin-top:16px}
+
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:28px 0 44px}
+  footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+  footer a{text-decoration:none}
+  footer a:hover{text-decoration:underline;text-decoration-color:var(--yellow);
+    text-decoration-thickness:3px;text-underline-offset:4px}
+
+  @media(max-width:680px){
+    .hero{padding:52px 0 32px}
+    section{padding:48px 0}
+    .numbers{grid-template-columns:1fr}
+    .tiers{grid-template-columns:1fr}
+    .flow{grid-template-columns:1fr}
+    .arrow{transform:rotate(90deg);justify-self:center}
+    .feature{grid-template-columns:1fr;padding:26px 22px}
+    .final{padding:64px 0 72px}
+    nav{gap:12px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../" id="homeLink"><span>st. Hadoong</span></a>
+    <nav>
+      <span class="langs"><b>한국어</b><span>|</span><a href="../?lang=ja">日本語</a><span>|</span><a href="../?lang=en">English</a></span>
+      <a href="../" id="homeLink2">홈으로</a>
+      <a href="mailto:hadoongstudio@gmail.com">문의</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <svg class="hero-icon" viewBox="0 0 512 512" role="img" aria-label="홈텍스 키퍼 아이콘"><rect x="16" y="16" width="480" height="480" rx="112" fill="#FEE500"/><rect x="146" y="96" width="220" height="320" rx="18" fill="#ffffff" stroke="#191919" stroke-width="16"/><text x="256" y="300" font-family="Arial, Helvetica, sans-serif" font-size="170" font-weight="800" fill="#191919" text-anchor="middle">H</text><path d="M196 352 L316 352" stroke="#191919" stroke-width="16" stroke-linecap="round"/><path d="M226 392 L286 392" stroke="#191919" stroke-width="16" stroke-linecap="round"/></svg>
+    <span class="badge">Windows 전용 · 오프라인 · <b>매입 · 매출 분석</b></span>
+    <h1>당신이 할일은<br>다운받고<br>올리고<br><em>끝.</em></h1>
+    <p class="lead">홈텍스에서 내려받은 매입·매출 텍스트 압축파일을, 풀지 않고 그대로 넣으세요.<br>
+      매입과 매출을 자동으로 구분하고, 날짜별로 차곡차곡 쌓입니다.</p>
+    <div class="benefits">
+      <span><b>압축 풀지 않고 그대로</b></span>
+      <span><b>매입 · 매출 자동 구분</b></span>
+      <span><b>FolderKeeper 자동 기록</b></span>
+      <span><b>서버 없이 내 PC에서</b></span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>이렇게 <em>끝납니다.</em></h2>
+    <p class="sub">엑셀로 옮겨 적고, 다시 정리하는 일이 없습니다.</p>
+    <div class="flow">
+      <div class="step">
+        <div class="no">01</div>
+        <h3>홈텍스에서 <em>다운받고</em></h3>
+        <p>매입·매출 텍스트 압축파일을 내려받습니다.<br>
+          압축은 풀지 않아도 됩니다.</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step">
+        <div class="no">02</div>
+        <h3>그대로 <em>올리고</em></h3>
+        <p>압축파일을 넣으면 매입과 매출을 자동으로 구분합니다.<br>
+          날짜별로 누적되어 쌓입니다.</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step">
+        <div class="no">03</div>
+        <h3>그걸로 <em>끝.</em></h3>
+        <p>매일 FolderKeeper에 자동 기록됩니다.<br>
+          분석은 그 기록으로 바로 봅니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>숫자는 <em>이만큼만</em> 말합니다.</h2>
+    <p class="sub">과장하지 않습니다.<br>
+      직접 확인할 수 있는 것만 적었습니다.</p>
+    <div class="numbers">
+      <div class="num">
+        <div class="big"><em>308개</em></div>
+        <div class="cap">거래처별·품목별로 나눠 보는 비교 자료가 308개입니다.</div>
+      </div>
+      <div class="num">
+        <div class="big"><em>그래프 30종</em></div>
+        <div class="cap">매입·매출 흐름을 그래프 30가지로 바꿔 봅니다.</div>
+      </div>
+      <div class="num">
+        <div class="big"><em>서버 0개</em></div>
+        <div class="cap">매입·매출 자료가 내 PC 밖으로 나가지 않습니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>이렇게 <em>봅니다.</em></h2>
+    <p class="sub">기능은 적게, 쓰는 방식은 익숙하게.</p>
+    <div class="features">
+      <div class="feature">
+        <h3><em>거래처별</em>로 나눠 보기</h3>
+        <p>어느 거래처에서 얼마를 사고팔았는지, 거래처별로 나눠 봅니다.<br>
+          기간을 바꿔 가며 비교할 수 있습니다.</p>
+      </div>
+      <div class="feature">
+        <h3><em>품목별</em>로 나눠 보기</h3>
+        <p>어떤 품목이 얼마나 오갔는지, 품목별로 나눠 봅니다.<br>
+          거래처와 품목을 함께 좁혀 볼 수도 있습니다.</p>
+      </div>
+      <div class="feature">
+        <h3>날짜별로 <em>쌓이는 기록</em></h3>
+        <p>넣을 때마다 날짜별로 누적됩니다.<br>
+          어제까지의 기록에 오늘 자료가 이어 붙습니다.</p>
+      </div>
+      <div class="feature">
+        <h3>FolderKeeper에 <em>자동 기록</em></h3>
+        <p>매일 FolderKeeper 책 안 00_기록 폴더에 자동으로 기록됩니다.<br>
+          프로그램은 그 기록을 읽어 분석합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>FolderKeeper와 <em>연동됩니다.</em></h2>
+    <p class="sub">홈텍스 키퍼 기록이, FolderKeeper 책 안에 그대로 정리됩니다.<br>
+      따로 옮기고, 따로 정리할 필요가 없습니다.</p>
+    <div class="numbers">
+      <div class="num">
+        <div class="big"><em>책 한 권</em></div>
+        <div class="cap">FolderKeeper에 홈텍스 키퍼 책을 만들면,<br>그 안에 기록이 모입니다.</div>
+      </div>
+      <div class="num">
+        <div class="big"><em>00_기록</em></div>
+        <div class="cap">기록은 책 안 00_기록 폴더에<br>연도 · 월 · 날짜별로 쌓입니다.</div>
+      </div>
+      <div class="num">
+        <div class="big"><em>매일 자동</em></div>
+        <div class="cap">하루에 한 번, 자동으로 기록됩니다.<br>따로 저장 버튼을 누르지 않아도 됩니다.</div>
+      </div>
+    </div>
+    <p class="sub" style="margin:36px 0 24px">FolderKeeper가 없어도 홈텍스 키퍼는 단독으로 씁니다.<br>
+      있으면, 기록이 책 안에 정리되어 바로 보입니다.</p>
+    <a href="../folderkeeper/" style="font-weight:800;text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:5px">FolderKeeper 소개 보기 →</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>가격은 <em>크기대로</em> 고릅니다.</h2>
+    <p class="sub">전부 영구 사용입니다. 구독은 없습니다.<br>
+      책과 책갈피, 하위 폴더 개수로 등급이 나뉩니다.</p>
+    <div class="tiers">
+      <div class="tier">
+        <div class="price"><em>5,900원</em></div>
+        <ul>
+          <li>책 <b>1개</b></li>
+          <li>책갈피 <b>5개</b></li>
+          <li>하위 폴더 <b>5개</b></li>
+          <li>영구 사용</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="price"><em>10,900원</em></div>
+        <ul>
+          <li>책 <b>5개</b></li>
+          <li>책갈피 <b>10개</b></li>
+          <li>하위 폴더 <b>30개</b></li>
+          <li>영구 사용</li>
+        </ul>
+      </div>
+      <div class="tier">
+        <div class="price"><em>19,900원</em></div>
+        <ul>
+          <li>책 <b>8개</b></li>
+          <li>책갈피 <b>10개</b></li>
+          <li>하위 폴더 <b>75개</b></li>
+          <li>영구 사용</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>자주 묻는 <em>질문</em></h2>
+    <p class="sub">궁금한 것부터, 짧게 답합니다.</p>
+    <div class="faq">
+      <details>
+        <summary>압축을 풀어야 하나요?</summary>
+        <p>아니요. 홈텍스에서 내려받은 텍스트 압축파일을 풀지 않고 그대로 넣으면 됩니다.<br>
+          매입과 매출은 프로그램이 자동으로 구분합니다.</p>
+      </details>
+      <details>
+        <summary>엑셀 파일도 되나요?</summary>
+        <p>아니요. 홈텍스 텍스트 압축파일만 받습니다.<br>
+          엑셀로 바꿔서 넣을 필요가 없게 만든 프로그램입니다.</p>
+      </details>
+      <details>
+        <summary>인터넷이 필요한가요?</summary>
+        <p>아니요. 넣고, 쌓고, 분석하는 일은 서버 없이 내 PC에서 돌아갑니다.<br>
+          매입·매출 자료가 밖으로 나가지 않습니다.</p>
+      </details>
+      <details>
+        <summary>FolderKeeper가 없어도 되나요?</summary>
+        <p>네. 홈텍스 키퍼 하나만으로도 전부 씁니다.<br>
+          FolderKeeper가 있으면, 매일 기록이 책 안 00_기록 폴더에 자동으로 정리됩니다.</p>
+      </details>
+      <details>
+        <summary>어디서 사나요?</summary>
+        <p>판매 준비 중입니다.<br>
+          궁금한 점은 이메일로 문의해 주세요.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <h2>다운받고, 올리고,<br><em>끝.</em></h2>
+    <p class="sub">프로그램은 가볍게, 기능은 무겁게, 사용은 오래.</p>
+    <span class="cta" aria-disabled="true">구매 준비 중</span>
+    <p class="cta-note">Windows 전용 · 오프라인 · 크몽 5,900원부터 · 영구 사용</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© st. Hadoong</span>
+    <span><a href="../" id="homeLink3">홈으로 돌아가기</a> · <a href="mailto:hadoongstudio@gmail.com">hadoongstudio@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+// 메인에서 고른 언어를 홈 링크에 그대로 이어줍니다.
+(function () {
+  var lang = new URLSearchParams(location.search).get("lang");
+  if (!lang) return;
+  ["homeLink", "homeLink2", "homeLink3"].forEach(function (id) {
+    var a = document.getElementById(id);
+    if (a) a.href = "../?lang=" + encodeURIComponent(lang);
+  });
+})();
+</script>
+</body>
+</html>
