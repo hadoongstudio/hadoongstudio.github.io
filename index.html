@@ -117,79 +117,6 @@
   .info .soon-btn{background:#f1f3f7;color:#3c434f;border:1px solid var(--line);
     border-radius:999px;padding:11px 24px;font-weight:700;font-size:14.5px}
   button.mail-btn,button.soon-btn{font:inherit;cursor:pointer}
-  #roomOpen{border:1px solid var(--yellow)!important;box-shadow:none!important}
-
-  .trial-lang-note{color:var(--ink)!important;font-weight:800;font-size:15px;margin-top:14px!important;
-    box-shadow:inset 0 -.45em 0 var(--yellow);display:inline-block}
-  .board-bar{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-  .board-bar input{flex:1;min-width:min(220px,100%);font:inherit;border:1px solid var(--line);
-    border-radius:14px;padding:12px 16px;background:#fff;color:var(--ink)}
-  .board-bar input:focus{outline:2px solid var(--yellow);outline-offset:1px;border-color:var(--yellow)}
-  .board{margin-top:20px;display:grid;gap:16px;text-align:left;overflow-x:auto}
-  .board-empty{border:1px dashed #cfd5df;padding:44px 24px;text-align:center;
-    font-weight:700;color:var(--muted);background:var(--soft);border-radius:22px}
-  .room,.trial-preview{border:1px solid var(--line);background:#fff;border-radius:22px;
-    box-shadow:0 16px 40px rgba(25,35,60,.06);padding:24px;text-align:left;color:var(--ink)}
-  .room .pv-tag,.trial-preview .pv-tag{display:inline-block;background:var(--yellow);color:var(--ink);
-    font-weight:800;padding:3px 12px;font-size:12.5px;border-radius:999px}
-  .room h4,.trial-preview h4{margin:13px 0 7px;font-size:22px;font-weight:800;letter-spacing:-.02em}
-  .room p,.trial-preview p{margin:6px 0;color:#3c434f;white-space:pre-wrap;overflow-wrap:anywhere}
-  .room .pv-meta,.trial-preview .pv-meta{margin-top:13px;font-weight:700;color:var(--ink)}
-
-  .board-table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
-  .board-table th{background:var(--soft);color:var(--ink);font-weight:800;padding:11px 10px;
-    border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
-  .board-table td{padding:12px 10px;border-bottom:1px solid var(--line);color:#3c434f;
-    text-align:center;white-space:nowrap}
-  .board-table td.title{text-align:left;white-space:normal;overflow-wrap:anywhere}
-  .board-table td.title a{color:var(--ink);font-weight:700;text-decoration:none}
-  .board-table td.title a:hover{text-decoration:underline;text-decoration-color:var(--yellow);
-    text-decoration-thickness:3px;text-underline-offset:4px}
-  .board-table tr:hover td{background:var(--soft)}
-  .board-table .empty td{padding:38px 10px;color:var(--muted);font-weight:700}
-  .board-status{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;
-    font-size:12px;border-radius:999px;padding:2px 10px}
-  .board-pager{display:flex;justify-content:center;gap:6px;margin-top:16px;flex-wrap:wrap}
-  .board-pager span{min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;
-    border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:13px;font-weight:700;padding:0 8px}
-  .board-pager span.on{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
-  @media(max-width:640px){.board-table th:nth-child(4),.board-table td:nth-child(4){display:none}}
-
-  .modal{position:fixed;inset:0;background:rgba(25,25,25,.55);display:none;align-items:flex-start;
-    justify-content:center;overflow-y:auto;padding:14px;z-index:50}
-  .modal.on{display:flex}
-  .modal-box{background:#fff;border:1px solid var(--line);border-radius:26px;
-    box-shadow:0 34px 90px rgba(25,35,60,.25);max-width:620px;width:100%;
-    margin:auto;padding:26px;position:relative;text-align:left;color:var(--ink)}
-  .modal-box h3{margin:0 44px 6px 0;font-size:24px;font-weight:800;letter-spacing:-.02em}
-  .modal-box p{font-size:14px;color:var(--muted);margin:0}
-  .modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border:0;border-radius:12px;
-    background:var(--yellow);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;line-height:1;z-index:5}
-  .trial-form{display:grid;gap:13px;margin-top:20px;text-align:left}
-  .trial-form label{font-weight:700;font-size:14px;display:grid;gap:6px}
-  .trial-form input,.trial-form textarea{font:inherit;border:1px solid var(--line);border-radius:12px;
-    padding:11px 14px;background:#fff;width:100%;color:var(--ink)}
-  .trial-form textarea{resize:vertical}
-  .trial-form input:focus,.trial-form textarea:focus{outline:2px solid var(--yellow);
-    outline-offset:1px;border-color:var(--yellow)}
-  .trial-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-  .trial-row3{grid-template-columns:.8fr 1.1fr 1.1fr}
-  .trial-preview{margin-top:18px;padding:18px}
-  .trial-preview h4{font-size:18px;margin:8px 0 4px}
-  .trial-preview p{font-size:13.5px}
-  .modal-box .btns{margin-top:18px;gap:8px}
-  .modal-box .btns button{padding:10px 18px;font-size:14px}
-  .modal-ad{flex:none;width:182px;height:49px;align-self:center;margin-left:auto;display:flex;
-    flex-direction:column;justify-content:center;gap:1px;background:var(--soft);
-    border:1px solid var(--line);border-radius:12px;padding:6px 12px;text-decoration:none;overflow:hidden}
-  .modal-ad:hover{border-color:var(--yellow)}
-  .modal-ad-tag{font-size:9px;font-weight:900;letter-spacing:.14em;color:var(--muted)}
-  .modal-ad-main{font-size:14px;font-weight:900;color:var(--ink);line-height:1.15}
-  .modal-ad-sub{font-size:11px;font-weight:700;color:var(--muted);line-height:1.2;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .modal-ad img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
-  .modal-ad.has-img{padding:0}
 
   footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:28px 0 44px;background:#fff}
   footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
@@ -206,8 +133,6 @@
     nav{margin-left:0;gap:12px;font-size:13px;flex-wrap:wrap}
     .update{flex-wrap:wrap;gap:4px 14px}
     .update p{flex-basis:100%}
-    .trial-row,.trial-row3{grid-template-columns:1fr}
-    .modal-ad{margin-left:0}
   }
   .featured h3,.featured p,.featured .badge,.featured .price,.featured .go{font-family:"Pretendard","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif}
   .featured h3{font-weight:800}
@@ -229,7 +154,6 @@
       </span>
       <a href="#about" data-tab-link="about" data-i18n="tabAbout">소개</a>
       <a href="#apps" data-tab-link="apps" data-i18n="navApps">프로그램</a>
-      <a href="#trial" data-tab-link="trial" data-i18n="navTrial">#14일 체험단 모집하기!</a>
       <a href="#ads" data-tab-link="ads" data-i18n="navAds">광고문의</a>
       <a href="mailto:hadoongstudio@gmail.com" data-i18n="navContact">문의</a>
     </nav>
@@ -247,7 +171,6 @@
     <div class="tabs" role="tablist">
       <button class="tab-btn active" type="button" role="tab" data-tab="about" data-i18n="tabAbout">소개</button>
       <button class="tab-btn" type="button" role="tab" data-tab="apps" data-i18n="navApps">프로그램</button>
-      <button class="tab-btn" type="button" role="tab" data-tab="trial" data-i18n="navTrial">#14일 체험단 모집하기!</button>
       <button class="tab-btn" type="button" role="tab" data-tab="ads" data-i18n="navAds">광고문의</button>
     </div>
   </div>
@@ -345,49 +268,6 @@
       </div>
     </div>
 
-    <div class="cat tab-panel" id="trial" data-panel="trial">
-      <h2 data-i18n="trialTitle">#14일 체험단 모집하기!</h2>
-      <div class="info">
-        <h3 data-i18n="trialHead">누구나 모집방을 만들 수 있어요.</h3>
-        <p data-i18n-html="trialLead">내 프로그램 14일 체험단을 모집해보세요.<br>아래 게시판에서 방을 찾거나, 새 방을 만드세요.</p>
-        <p class="trial-lang-note" data-i18n-html="trialLang">언어 설정이 필요해요.<br>한국어로 해야 한국끼리, 일본어로 해야 일본어끼리, 영어로 해야 영어끼리 보여요.</p>
-        <div class="board-bar">
-          <input id="roomSearch" type="search" placeholder="검색하기" data-i18n-ph="tfSearchPh">
-          <button class="mail-btn" type="button" id="roomOpen" style="cursor:pointer;font:inherit;border:3px solid #111;box-shadow:5px 5px 0 #111" data-i18n="tfMake">방 만들기</button>
-        </div>
-        <div class="board" id="roomBoard"></div>
-        <div class="modal" id="roomModal" role="dialog" aria-modal="true">
-          <div class="modal-box">
-            <button class="modal-close" type="button" id="roomClose" aria-label="닫기">×</button>
-            <h3 data-i18n="tfMakeTitle">방 만들기</h3>
-            <p data-i18n="tfMakeLead">아래를 적으면 게시판에 바로 올라갑니다.</p>
-        <div class="trial-form">
-          <label><span data-i18n="tfLink">오픈채팅방 링크</span><input id="tfLink" type="url" placeholder="https://open.kakao.com/..." data-i18n-ph="tfLinkPh"></label>
-          <label><span data-i18n="tfIntro">소개</span><textarea id="tfIntro" rows="4" placeholder="어떤 프로그램인지, 무엇을 테스트하는지 적어주세요." data-i18n-ph="tfIntroPh"></textarea></label>
-          <div class="trial-row trial-row3">
-            <label><span data-i18n="tfCount">몇 명 모집하나요?</span><input id="tfCount" type="number" min="1" placeholder="예: 20"></label>
-            <label><span data-i18n="tfStart">테스트 시작일</span><input id="tfStart" type="date"></label>
-            <label><span data-i18n="tfEnd">테스트 종료일</span><input id="tfEnd" type="date"></label>
-          </div>
-        </div>
-        <div class="trial-preview">
-          <span class="pv-tag">#14일 체험단 모집하기!</span>
-          <h4 id="pvTitle">모집방 미리보기</h4>
-          <p id="pvIntro">소개를 적으면 여기에 보여요.</p>
-          <p class="pv-meta" id="pvMeta"></p>
-          <p class="pv-meta" id="pvLink"></p>
-        </div>
-        <div class="btns">
-          <button class="mail-btn" type="button" id="tfSend" style="cursor:pointer;font:inherit" data-i18n="tfSend">게시글 등록하기</button>
-          <button class="soon-btn" type="button" id="tfCard" style="cursor:pointer;font:inherit">카드 복사하기</button>
-          <button class="soon-btn" type="button" id="roomClose2" style="cursor:pointer;font:inherit">닫기</button>
-          <a class="modal-ad has-img" href="./" aria-label="st. Hadoong 바로가기"><img src="ad-default.png" alt="st. Hadoong"></a>
-        </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="cat tab-panel" data-panel="apps">
       <h2 data-i18n="updates">업데이트 내역</h2>
       <div class="updates">
@@ -415,37 +295,12 @@
 
 <script>
 const I18N={
-ko:{navApps:"프로그램",navAds:"광고문의",navTrial:"#14일 체험단 모집하기!",navContact:"문의",headline:"오래가는 건,<br><em>결국 변하지 않는 것.</em>",lead:"간단하고, 섬세하게.",cardPhrase:"폴더는 펼쳐야 보이는 겁니다.",homeTag:"모든 프로그램의 집",homePhrase:"다른 키퍼 프로그램은 전부 여기에 기록합니다.",hometaxName:"홈텍스 키퍼",hometaxPhrase:"당신이 할일은<br>다운받고<br>올리고<br>끝.",hometaxBadge:"판매 준비 중",hometaxPrice:"크몽 <b>5,900원부터</b> · 영구 사용",hometaxLink:"FolderKeeper에 자동 기록",cardSub:"내 것 그대로 · 오프라인에서도 · 원본은 건드리지 않아요",free:"영구 사용",version:"버전 0.4.3",price:"크몽 <b>8,900원</b> · 영구 사용",download:"구매 준비 중",intro:"소개 보기 →",specWin:"<b>Windows</b> 전용",specLang:"<b>3개 언어</b> 한국어 · English · 日本語",specPay:"크몽 <b>8,900원</b> 1회 · 영구 사용",moreApps:"More Apps · 더 많은 프로그램",soon:"새로운 상품 준비중..",updates:"업데이트 내역",adsTitle:"광고문의",adsHead:"광고 자리는 딱 하나입니다.",adsLead:"st, Hadoong 에서 만든 모든 프로그램,<br>왼쪽 패널의 그 한 칸에 동시 송출 됩니다.<br>하루 24시간 기준 6만원.",adsList:"<li>광고 자리: 왼쪽 패널 한 칸, 182×49px, 권장 이미지 364×98px</li><li>다른 광고 자리는 없습니다. 딱 이 한 칸만 나갑니다.</li><li>관리 서버가 없어 노출·클릭 통계는 제공하지 않습니다.</li>",adsNeed:"<b>문의할 때 알려주세요.</b> 희망 게시 기간, 광고 이미지 파일, URL, 연락 받으실 전화번호",adsBtn:"이메일로 광고 문의하기",trialTitle:"#14일 체험단 모집하기!",trialHead:"누구나 모집방을 만들 수 있어요.",trialLead:"내 프로그램 14일 체험단을 모집해보세요.<br>아래 게시판에서 방을 찾거나, 새 방을 만드세요.",trialLang:"언어 설정이 필요해요.<br>한국어로 해야 한국끼리, 일본어로 해야 일본어끼리, 영어로 해야 영어끼리 보여요.",trialBtn1:"오픈채팅방 (준비 중)",trialBtn2:"네이버 라인 (준비 중)",trialNote:"신청하면 이메일로 내용이 보내지고, 확인 후 모집방이 올라갑니다.",tfLink:"오픈채팅방 링크",tfLinkPh:"https://open.kakao.com/...",tfIntro:"소개",tfIntroPh:"어떤 프로그램인지, 무엇을 테스트하는지 적어주세요.",tfCount:"몇 명 모집하나요?",tfStart:"테스트 시작일",tfEnd:"테스트 종료일",tfSend:"게시글 등록하기",tfCopy:"내용 복사하기",tabAbout:"소개",aboutTitle:"소개 · About",aboutHead:"우리는 오래 쓰는 작은 프로그램을 만듭니다.",aboutLead:"복잡한 기능보다,<br>매일 켜도 부담 없는 단순함을 먼저 생각합니다.",aboutList:"<li>서버 없이, 내 컴퓨터 안에서 돌아갑니다.</li><li>원본 파일은 이동도 삭제도 하지 않습니다.</li><li>구독 없이, 한 번으로 오래 씁니다.</li>",aboutBtn:"프로그램 보러 가기 →"},
-ja:{navApps:"プログラム",navAds:"広告のお問い合わせ",navTrial:"14日体験団 募集！",navContact:"お問い合わせ",headline:"長く続くものは、<br><em>結局、変わらないもの。</em>",lead:"シンプルに、繊細に。",cardPhrase:"フォルダは、開いてこそ見えるものです。",homeTag:"すべてのプログラムの家",homePhrase:"ほかのキーパープログラムは、すべてここに記録します。",hometaxName:"HometaxKeeper",hometaxPhrase:"やることは、ダウンロードして、入れて、終わり。",hometaxBadge:"販売準備中",hometaxPrice:"Kmong <b>5,900ウォンから</b> · 永久使用",hometaxLink:"FolderKeeperに自動記録",cardSub:"自分のものはそのまま · オフラインでも · 原本には触れません",free:"永久使用",version:"バージョン 0.4.3",price:"Kmong <b>8,900ウォン</b> · 永久使用",download:"購入準備中",intro:"紹介を見る →",specWin:"<b>Windows</b> 専用",specLang:"<b>3言語</b> 한국어 · English · 日本語",specPay:"Kmong <b>8,900ウォン</b> 1回 · 永久使用",moreApps:"More Apps · 他のプログラム",soon:"新しい商品を準備中..",updates:"アップデート履歴",adsTitle:"広告のお問い合わせ",adsHead:"広告枠は、たった1つだけです。",adsLead:"st, Hadoong のすべてのプログラム、<br>左パネルのその1枠に同時掲載されます。<br>1日24時間で60,000ウォン。",adsList:"<li>掲載場所: 左パネルの1枠、182×49px、推奨画像 364×98px</li><li>他の広告枠はありません。この1枠だけです。</li><li>管理サーバーがないため、表示・クリック統計は提供しません。</li>",adsNeed:"<b>お問い合わせの際にお知らせください。</b> 希望掲載期間、広告画像ファイル、URL、連絡先電話番号",adsBtn:"メールで広告を問い合わせる",trialTitle:"14日体験団 募集！",trialHead:"誰でも募集ルームを作れます。",trialLead:"自分のプログラムを14日間試してもらう部屋を開きましょう。<br>下の掲示板で部屋を探すか、新しい部屋を作ってください。",trialLang:"言語設定が必要です。<br>日本語なら日本語同士、韓国語なら韓国同士、英語なら英語同士で集まります。",trialBtn1:"オープンチャット（準備中）",trialBtn2:"LINE（準備中）",trialNote:"申請するとメールで内容が送られ、確認後に募集ルームが掲載されます。",tfLink:"オープンチャットリンク",tfLinkPh:"https://open.kakao.com/...",tfIntro:"紹介",tfIntroPh:"どんなプログラムか、何をテストするか書いてください。",tfCount:"何名募集しますか？",tfStart:"テスト開始日",tfEnd:"テスト終了日",tfSend:"投稿する",tfCopy:"内容をコピー",tabAbout:"紹介",aboutTitle:"紹介 · About",aboutHead:"hadoongstudioは、長く使える小さなプログラムを作ります。",aboutLead:"複雑な機能より、<br>毎日開いても負担のないシンプルさを先に考えます。<br>ファイルは自分のパソコンの中に、<br>原本には触れず、<br>一度買えば長く使えるように。",aboutList:"<li>サーバーなしで、自分のパソコンの中で動きます。</li><li>原本ファイルは移動も削除もしません。</li><li>サブスクなしで、一度で長く使えます。</li>",aboutBtn:"プログラムを見る →"},
-en:{navApps:"Apps",navAds:"Advertise",navTrial:"14-Day Trial — Recruiting!",navContact:"Contact",headline:"What lasts is,<br><em>in the end, what does not change.</em>",lead:"Simple, and delicate.",cardPhrase:"Folders are meant to be unfolded.",homeTag:"The home of every program",homePhrase:"Every other keeper program records into this one.",hometaxName:"HometaxKeeper",hometaxPhrase:"Download it. Drop it in. Done.",hometaxBadge:"Coming soon",hometaxPrice:"Kmong <b>from ₩5,900</b> · permanent use",hometaxLink:"Auto-recorded into FolderKeeper",cardSub:"Your files stay yours · Works offline · Originals untouched",free:"Permanent use",version:"Version 0.4.3",price:"Kmong <b>₩8,900</b> · permanent use",download:"Coming soon",intro:"Learn more →",specWin:"<b>Windows</b> only",specLang:"<b>3 languages</b> 한국어 · English · 日本語",specPay:"Kmong <b>₩8,900</b> once · permanent use",moreApps:"More Apps",soon:"New products coming soon..",updates:"Update history",adsTitle:"Advertise",adsHead:"There is exactly one ad slot.",adsLead:"That one left-panel slot,<br>in every program made by st, Hadoong, all at once.<br>KRW 60,000 for 24 hours.",adsList:"<li>Slot: one left-panel slot, 182×49px; recommended image 364×98px</li><li>No other ad slots. Just this one.</li><li>No management server, so no impression or click statistics.</li>",adsNeed:"<b>Please include:</b> desired period, ad image file, URL, and a phone number we can reach you at.",adsBtn:"Email us about advertising",trialTitle:"14-Day Trial — Recruiting!",trialHead:"Anyone can open a trial room.",trialLead:"Open a room to let people try your program for 14 days.<br>Find a room on the board below, or make a new one.",trialLang:"Language setting matters.<br>Korean rooms for Korean, Japanese for Japanese, English for English.",trialBtn1:"Open chat (coming soon)",trialBtn2:"Naver LINE (coming soon)",trialNote:"Your request is sent by email, and the room goes up after a quick check.",tfLink:"Open chat link",tfLinkPh:"https://open.kakao.com/...",tfIntro:"Introduction",tfIntroPh:"What is your program, and what should testers try?",tfCount:"How many testers?",tfStart:"Test start date",tfEnd:"Test end date",tfSend:"Post it",tfCopy:"Copy details",tabAbout:"About",aboutTitle:"About",aboutHead:"hadoongstudio makes small programs, built to last.",aboutLead:"Simplicity first —<br>programs you can open every day without burden.<br>Your files stay on your computer,<br>originals are never touched,<br>and one purchase lasts.",aboutList:"<li>No server — everything runs on your computer.</li><li>Original files are never moved or deleted.</li><li>No subscription — buy once, use for years.</li>",aboutBtn:"See our programs →"}
+ko:{navApps:"프로그램",navAds:"광고문의",navContact:"문의",headline:"오래가는 건,<br><em>결국 변하지 않는 것.</em>",lead:"간단하고, 섬세하게.",cardPhrase:"폴더는 펼쳐야 보이는 겁니다.",homeTag:"모든 프로그램의 집",homePhrase:"다른 키퍼 프로그램은 전부 여기에 기록합니다.",hometaxName:"홈텍스 키퍼",hometaxPhrase:"당신이 할일은<br>다운받고<br>올리고<br>끝.",hometaxBadge:"판매 준비 중",hometaxPrice:"크몽 <b>5,900원부터</b> · 영구 사용",hometaxLink:"FolderKeeper에 자동 기록",cardSub:"내 것 그대로 · 오프라인에서도 · 원본은 건드리지 않아요",free:"영구 사용",version:"버전 0.4.3",price:"크몽 <b>8,900원</b> · 영구 사용",download:"구매 준비 중",intro:"소개 보기 →",specWin:"<b>Windows</b> 전용",specLang:"<b>3개 언어</b> 한국어 · English · 日本語",specPay:"크몽 <b>8,900원</b> 1회 · 영구 사용",moreApps:"More Apps · 더 많은 프로그램",soon:"새로운 상품 준비중..",updates:"업데이트 내역",adsTitle:"광고문의",adsHead:"광고 자리는 딱 하나입니다.",adsLead:"st, Hadoong 에서 만든 모든 프로그램,<br>왼쪽 패널의 그 한 칸에 동시 송출 됩니다.<br>하루 24시간 기준 6만원.",adsList:"<li>광고 자리: 왼쪽 패널 한 칸, 182×49px, 권장 이미지 364×98px</li><li>다른 광고 자리는 없습니다. 딱 이 한 칸만 나갑니다.</li><li>관리 서버가 없어 노출·클릭 통계는 제공하지 않습니다.</li>",adsNeed:"<b>문의할 때 알려주세요.</b> 희망 게시 기간, 광고 이미지 파일, URL, 연락 받으실 전화번호",adsBtn:"이메일로 광고 문의하기",tabAbout:"소개",aboutTitle:"소개 · About",aboutHead:"우리는 오래 쓰는 작은 프로그램을 만듭니다.",aboutLead:"복잡한 기능보다,<br>매일 켜도 부담 없는 단순함을 먼저 생각합니다.",aboutList:"<li>서버 없이, 내 컴퓨터 안에서 돌아갑니다.</li><li>원본 파일은 이동도 삭제도 하지 않습니다.</li><li>구독 없이, 한 번으로 오래 씁니다.</li>",aboutBtn:"프로그램 보러 가기 →"},
+ja:{navApps:"プログラム",navAds:"広告のお問い合わせ",navContact:"お問い合わせ",headline:"長く続くものは、<br><em>結局、変わらないもの。</em>",lead:"シンプルに、繊細に。",cardPhrase:"フォルダは、開いてこそ見えるものです。",homeTag:"すべてのプログラムの家",homePhrase:"ほかのキーパープログラムは、すべてここに記録します。",hometaxName:"HometaxKeeper",hometaxPhrase:"やることは、ダウンロードして、入れて、終わり。",hometaxBadge:"販売準備中",hometaxPrice:"Kmong <b>5,900ウォンから</b> · 永久使用",hometaxLink:"FolderKeeperに自動記録",cardSub:"自分のものはそのまま · オフラインでも · 原本には触れません",free:"永久使用",version:"バージョン 0.4.3",price:"Kmong <b>8,900ウォン</b> · 永久使用",download:"購入準備中",intro:"紹介を見る →",specWin:"<b>Windows</b> 専用",specLang:"<b>3言語</b> 한국어 · English · 日本語",specPay:"Kmong <b>8,900ウォン</b> 1回 · 永久使用",moreApps:"More Apps · 他のプログラム",soon:"新しい商品を準備中..",updates:"アップデート履歴",adsTitle:"広告のお問い合わせ",adsHead:"広告枠は、たった1つだけです。",adsLead:"st, Hadoong のすべてのプログラム、<br>左パネルのその1枠に同時掲載されます。<br>1日24時間で60,000ウォン。",adsList:"<li>掲載場所: 左パネルの1枠、182×49px、推奨画像 364×98px</li><li>他の広告枠はありません。この1枠だけです。</li><li>管理サーバーがないため、表示・クリック統計は提供しません。</li>",adsNeed:"<b>お問い合わせの際にお知らせください。</b> 希望掲載期間、広告画像ファイル、URL、連絡先電話番号",adsBtn:"メールで広告を問い合わせる",tabAbout:"紹介",aboutTitle:"紹介 · About",aboutHead:"hadoongstudioは、長く使える小さなプログラムを作ります。",aboutLead:"複雑な機能より、<br>毎日開いても負担のないシンプルさを先に考えます。<br>ファイルは自分のパソコンの中に、<br>原本には触れず、<br>一度買えば長く使えるように。",aboutList:"<li>サーバーなしで、自分のパソコンの中で動きます。</li><li>原本ファイルは移動も削除もしません。</li><li>サブスクなしで、一度で長く使えます。</li>",aboutBtn:"プログラムを見る →"},
+en:{navApps:"Apps",navAds:"Advertise",navContact:"Contact",headline:"What lasts is,<br><em>in the end, what does not change.</em>",lead:"Simple, and delicate.",cardPhrase:"Folders are meant to be unfolded.",homeTag:"The home of every program",homePhrase:"Every other keeper program records into this one.",hometaxName:"HometaxKeeper",hometaxPhrase:"Download it. Drop it in. Done.",hometaxBadge:"Coming soon",hometaxPrice:"Kmong <b>from ₩5,900</b> · permanent use",hometaxLink:"Auto-recorded into FolderKeeper",cardSub:"Your files stay yours · Works offline · Originals untouched",free:"Permanent use",version:"Version 0.4.3",price:"Kmong <b>₩8,900</b> · permanent use",download:"Coming soon",intro:"Learn more →",specWin:"<b>Windows</b> only",specLang:"<b>3 languages</b> 한국어 · English · 日本語",specPay:"Kmong <b>₩8,900</b> once · permanent use",moreApps:"More Apps",soon:"New products coming soon..",updates:"Update history",adsTitle:"Advertise",adsHead:"There is exactly one ad slot.",adsLead:"That one left-panel slot,<br>in every program made by st, Hadoong, all at once.<br>KRW 60,000 for 24 hours.",adsList:"<li>Slot: one left-panel slot, 182×49px; recommended image 364×98px</li><li>No other ad slots. Just this one.</li><li>No management server, so no impression or click statistics.</li>",adsNeed:"<b>Please include:</b> desired period, ad image file, URL, and a phone number we can reach you at.",adsBtn:"Email us about advertising",tabAbout:"About",aboutTitle:"About",aboutHead:"hadoongstudio makes small programs, built to last.",aboutLead:"Simplicity first —<br>programs you can open every day without burden.<br>Your files stay on your computer,<br>originals are never touched,<br>and one purchase lasts.",aboutList:"<li>No server — everything runs on your computer.</li><li>Original files are never moved or deleted.</li><li>No subscription — buy once, use for years.</li>",aboutBtn:"See our programs →"}
 };
 
-/* 광고 연동: 광고 통합관리 프로그램이 게시한 언어별 광고를 그대로 가져온다.
-   유료 광고가 없거나 기간이 지났으면 우리 FolderKeeper 광고가 남는다. */
 function safeUrl(u){try{const x=new URL(u,location.href);return (x.protocol==="http:"||x.protocol==="https:")?x.href:null;}catch(e){return null;}}
-const modalAdDefault=document.querySelector(".modal-ad")?document.querySelector(".modal-ad").innerHTML:"";
-async function loadModalAd(lang){
-  const box=document.querySelector(".modal-ad");if(!box)return;
-  const base="https://raw.githubusercontent.com/hadoongstudio/folderkeeper-updates/main/ads";
-  const urls=lang==="ko"?[base+"/ad-ko.json",base+"/ad.json"]:[base+"/ad-"+lang+".json"];
-  for(const u of urls){
-    try{
-      const r=await fetch(u,{cache:"no-cache"});if(!r.ok)continue;
-      const ad=await r.json();
-      const now=Date.now(),st=Date.parse(ad.start||""),en=Date.parse(ad.end||"");
-      if(!ad.image||isNaN(st)||isNaN(en)||now<st||now>en)continue;
-      const adUrl=safeUrl(ad.url),adImg=safeUrl(ad.image);
-      if(!adImg)continue;
-      box.href=adUrl||"#";box.target="_blank";box.rel="noopener";
-      box.classList.add("has-img");
-      box.textContent="";
-      const adIm=document.createElement("img");adIm.src=adImg;adIm.alt=ad.alt||"광고";box.appendChild(adIm);
-      return;
-    }catch(e){}
-  }
-  box.classList.add("has-img");box.removeAttribute("target");
-  box.href="./";box.innerHTML=modalAdDefault;
-}
 let currentLang="ko";
 function setLang(lang){
   currentLang=lang;
@@ -459,8 +314,6 @@ function setLang(lang){
   const intro=document.getElementById("introBtn");
   if(intro){intro.href="folderkeeper/?lang="+lang;}
   document.documentElement.lang=lang;
-  loadModalAd(lang);
-  if(typeof renderBoard==="function")renderBoard(document.getElementById("roomSearch").value.trim(),1);
 }
 document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 function setTab(name){
@@ -477,156 +330,8 @@ document.querySelectorAll("[data-tab-link]").forEach(el=>el.addEventListener("cl
   document.getElementById("main").scrollIntoView({behavior:"smooth"});
 }));
 const startTab = location.hash.replace("#","");
-setTab(["about","apps","trial","ads"].includes(startTab)?startTab:"about");
+setTab(["about","apps","ads"].includes(startTab)?startTab:"about");
 
-const tfIds=["tfLink","tfIntro","tfCount","tfStart","tfEnd"];
-function tfText(){
-  const v=id=>document.getElementById(id).value.trim();
-  return ["#14일 체험단 모집하기!","오픈채팅방 링크: "+v("tfLink"),"소개: "+v("tfIntro"),"모집 인원: "+v("tfCount")+"명","테스트 기간: "+v("tfStart")+" ~ "+v("tfEnd")].join("\n");
-}
-function tfPreview(){
-  const v=id=>document.getElementById(id).value.trim();
-  document.getElementById("pvIntro").textContent=v("tfIntro")||"소개를 적으면 여기에 보여요.";
-  const meta=[];
-  if(v("tfCount")) meta.push(v("tfCount")+"명 모집");
-  if(v("tfStart")||v("tfEnd")) meta.push((v("tfStart")||"?")+" ~ "+(v("tfEnd")||"?")+" 테스트 예정");
-  document.getElementById("pvMeta").textContent=meta.join(" · ");
-  document.getElementById("pvLink").textContent=v("tfLink");
-}
-tfIds.forEach(id=>document.getElementById(id).addEventListener("input",tfPreview));
-document.getElementById("tfSend").addEventListener("click",()=>{
-  const v=id=>document.getElementById(id).value.trim();
-  if(!v("tfLink")||!v("tfIntro")||!v("tfCount")||!v("tfStart")||!v("tfEnd")){alert("링크, 소개, 모집 인원, 테스트 기간을 모두 적어주세요.");return;}
-  const room={intro:v("tfIntro"),count:v("tfCount"),start:v("tfStart"),end:v("tfEnd"),link:v("tfLink"),lang:currentLang};
-  const done=()=>{renderBoard(document.getElementById("roomSearch").value.trim());
-    document.getElementById("roomModal").classList.remove("on");alert("게시글 등록됐어요.");};
-  if(SB_URL&&SB_KEY){
-    sbInsert(room).then(()=>{ROOMS.unshift(room);done();})
-      .catch(()=>alert("등록에 실패했어요. 잠시 후 다시 해주세요."));
-  }else{
-    ROOMS.unshift(room);
-    try{localStorage.setItem("trialRooms",JSON.stringify(ROOMS))}catch(e){}
-    done();
-  }
-});
-
-/* 카드 복사하기: SNS에 올릴 모집 카드 이미지를 만들어 클립보드에 복사 */
-document.getElementById("tfCard").addEventListener("click",async()=>{
-  const v=id=>document.getElementById(id).value.trim();
-  if(!v("tfIntro")){alert("소개를 먼저 적어주세요.");return;}
-  const c=document.createElement("canvas");c.width=1080;c.height=1080;
-  const x=c.getContext("2d");
-  x.fillStyle="#070b1d";x.fillRect(0,0,1080,1080);
-  const glow=(cx,cy,r,col)=>{const g=x.createRadialGradient(cx,cy,40,cx,cy,r);
-    g.addColorStop(0,col);g.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=g;x.fillRect(0,0,1080,1080);};
-  glow(180,120,620,"rgba(39,67,199,.65)");
-  glow(920,300,560,"rgba(138,43,226,.55)");
-  glow(540,1040,620,"rgba(0,179,164,.45)");
-  x.fillStyle="rgba(255,255,255,.07)";x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=2;
-  x.beginPath();x.roundRect(70,70,940,940,44);x.fill();x.stroke();
-  x.fillStyle="#fee500";x.beginPath();x.roundRect(120,130,430,58,29);x.fill();
-  x.fillStyle="#111";x.font="900 30px sans-serif";x.textAlign="center";
-  x.fillText("#14일 체험단 모집하기!",335,169);
-  x.textAlign="left";x.fillStyle="#ffffff";x.font="900 64px sans-serif";
-  const words=v("tfIntro").split(/\s+/);let line="",yy=310;
-  for(const w of words){
-    if(x.measureText(line+" "+w).width>820&&line){x.fillText(line,120,yy);yy+=86;line=w;}
-    else line=line?line+" "+w:w;
-    if(yy>560)break;
-  }
-  if(line&&yy<=560)x.fillText(line,120,yy);
-  x.fillStyle="#c6cdf5";x.font="700 38px sans-serif";let my=680;
-  if(v("tfCount")){x.fillText(v("tfCount")+"명 모집",120,my);my+=62;}
-  if(v("tfStart")||v("tfEnd")){x.fillText(v("tfStart")+" ~ "+v("tfEnd")+" 테스트",120,my);my+=62;}
-  if(v("tfLink")){x.fillStyle="#fee500";x.font="700 32px sans-serif";x.fillText(v("tfLink"),120,my+16);}
-  x.fillStyle="#9aa5d6";x.font="800 30px sans-serif";x.fillText("st. Hadoong",120,950);
-  c.toBlob(async blob=>{
-    try{
-      await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
-      alert("카드 복사했어요. SNS에 붙여넣으세요.");
-    }catch(e){
-      const a=document.createElement("a");a.download="trial-card.png";
-      a.href=URL.createObjectURL(blob);a.click();
-      alert("복사가 안 돼서 카드 이미지로 내려받았어요.");
-    }
-  },"image/png");
-});
-let ROOMS=[];try{ROOMS=JSON.parse(localStorage.getItem("trialRooms")||"[]")}catch(e){ROOMS=[]}
-const SB_URL="https://erwsfalipomtzpjrpxbl.supabase.co";const SB_KEY="sb_publishable_oOVqto_VKWyLTTKYLUlFbQ_Du-FUNEe"; // Supabase 프로젝트 주소와 공개 키
-async function sbLoad(){
-  if(!SB_URL||!SB_KEY)return;
-  try{
-    const r=await fetch(SB_URL+"/rest/v1/trial_rooms?select=intro,count,start_date,end_date,link,lang&order=created_at.desc",
-      {headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}});
-    if(!r.ok)return;
-    const rows=await r.json();
-    ROOMS=rows.map(x=>({intro:x.intro,count:x.count,start:x.start_date,end:x.end_date,link:x.link,lang:x.lang||"ko"}));
-    renderBoard(document.getElementById("roomSearch").value.trim());
-  }catch(e){}
-}
-async function sbInsert(room){
-  const r=await fetch(SB_URL+"/rest/v1/trial_rooms",{method:"POST",
-    headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
-    body:JSON.stringify({intro:room.intro,count:Number(room.count),start_date:room.start,end_date:room.end,link:room.link,lang:room.lang})});
-  if(!r.ok)throw new Error("insert failed");
-}
-function roomCard(r){
-  const d=document.createElement("div");d.className="room";
-  const tag=document.createElement("span");tag.className="pv-tag";tag.textContent="#14일 체험단 모집하기!";d.appendChild(tag);
-  const h=document.createElement("h4");h.textContent="모집방";d.appendChild(h);
-  const p=document.createElement("p");p.textContent=r.intro;d.appendChild(p);
-  const meta=document.createElement("p");meta.className="pv-meta";
-  meta.textContent=[r.count?r.count+"명 모집":"",(r.start||r.end)?(r.start+" ~ "+r.end+" 테스트 예정"):""].filter(Boolean).join(" · ");
-  d.appendChild(meta);
-  const roomUrl=safeUrl(r.link);if(roomUrl){const a=document.createElement("a");a.href=roomUrl;a.target="_blank";a.rel="noopener";a.textContent="오픈채팅방 들어가기 →";a.style.fontWeight="900";d.appendChild(a);}
-  return d;
-}
-let boardPage=1;const BOARD_PER=10;
-function renderBoard(q,page){
-  const board=document.getElementById("roomBoard");board.innerHTML="";
-  const all=ROOMS.filter(r=>(r.lang||"ko")===currentLang&&(!q||(r.intro+" "+r.link).toLowerCase().includes(q.toLowerCase())));
-  const pages=Math.max(1,Math.ceil(all.length/BOARD_PER));
-  boardPage=Math.min(Math.max(1,page||boardPage),pages);
-  const list=all.slice((boardPage-1)*BOARD_PER,boardPage*BOARD_PER);
-  const table=document.createElement("table");table.className="board-table";
-  table.innerHTML="<thead><tr><th>번호</th><th>제목</th><th>모집</th><th>테스트 기간</th><th>상태</th></tr></thead>";
-  const tbody=document.createElement("tbody");
-  if(!list.length){
-    tbody.innerHTML='<tr class="empty"><td colspan="5">'+(q?"검색 결과가 없어요.":"아직 모집방이 없어요. 첫 방을 만들어보세요.")+"</td></tr>";
-  }else{
-    list.forEach((r,i)=>{
-      const tr=document.createElement("tr");
-      const title=(r.intro||"모집방").split("\n")[0];
-      const tdNo=document.createElement("td");tdNo.textContent=String(all.length-((boardPage-1)*BOARD_PER+i));tr.appendChild(tdNo);
-      const tdTitle=document.createElement("td");tdTitle.className="title";
-      const linkUrl=safeUrl(r.link);
-      if(linkUrl){const a=document.createElement("a");a.href=linkUrl;a.target="_blank";a.rel="noopener";a.textContent=title;tdTitle.appendChild(a);}
-      else tdTitle.textContent=title;
-      tr.appendChild(tdTitle);
-      const tdCount=document.createElement("td");tdCount.textContent=(r.count||"")+"명";tr.appendChild(tdCount);
-      const tdPeriod=document.createElement("td");tdPeriod.textContent=(r.start||"")+" ~ "+(r.end||"");tr.appendChild(tdPeriod);
-      const tdStatus=document.createElement("td");const st=document.createElement("span");st.className="board-status";st.textContent="모집중";tdStatus.appendChild(st);tr.appendChild(tdStatus);
-      tbody.appendChild(tr);
-    });
-  }
-  table.appendChild(tbody);board.appendChild(table);
-  const pager=document.createElement("div");pager.className="board-pager";
-  const mk=(label,pg,on,dis)=>{const b=document.createElement("span");b.textContent=label;
-    if(on)b.className="on";if(!dis){b.style.cursor="pointer";b.onclick=()=>renderBoard(q,pg);}else{b.style.opacity=".35";}
-    pager.appendChild(b);};
-  mk("‹",boardPage-1,false,boardPage<=1);
-  for(let i=1;i<=pages;i++)mk(String(i),i,i===boardPage,false);
-  mk("›",boardPage+1,false,boardPage>=pages);
-  board.appendChild(pager);
-}
-renderBoard("");sbLoad();loadModalAd("ko");
-document.getElementById("roomSearch").addEventListener("input",e=>renderBoard(e.target.value.trim(),1));
-const roomModal=document.getElementById("roomModal");
-document.getElementById("roomOpen").addEventListener("click",()=>roomModal.classList.add("on"));
-document.getElementById("roomClose").addEventListener("click",()=>roomModal.classList.remove("on"));
-document.getElementById("roomClose2").addEventListener("click",()=>roomModal.classList.remove("on"));
-roomModal.addEventListener("click",e=>{if(e.target===roomModal)roomModal.classList.remove("on");});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")roomModal.classList.remove("on");});
 
 </script>
 </body>
