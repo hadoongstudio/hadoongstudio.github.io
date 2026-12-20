@@ -91,6 +91,7 @@
     border-radius:999px;padding:16px 40px;font-weight:800;font-size:17px;text-decoration:none;
     box-shadow:0 16px 40px rgba(232,201,0,.35);transition:transform .15s,box-shadow .15s}
   .cta:hover{transform:translateY(-2px);box-shadow:0 20px 46px rgba(232,201,0,.45)}
+  .cta.disabled{background:#e8ebf1;border-color:#e8ebf1;color:#5f6672;box-shadow:none;cursor:default}
   .cta-note{color:var(--muted);font-size:13.5px;margin-top:16px}
 
   footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:28px 0 44px}
@@ -263,7 +264,7 @@
     <h2>이제 <em>펼쳐보세요.</em></h2>
     <p class="sub">폴더는 펼치는 겁니다.<br>
       프로그램은 가볍게, 기능은 무겁게, 사용은 오래.</p>
-    <a class="cta" href="https://kmong.com" target="_blank" rel="noopener">크몽에서 확인하기</a>
+    <span class="cta disabled" aria-disabled="true">구매 준비 중</span>
     <p class="cta-note">Windows 전용 · 영구 사용 8,900원</p>
   </div>
 </div>
