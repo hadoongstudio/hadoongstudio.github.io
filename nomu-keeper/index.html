@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOMU KEEPER — hadoongstudio</title>
 <meta name="description" content="NOMU KEEPER는 인력소와 현장의 출역·공수·노무비를 달력으로 관리하는 Windows 프로그램입니다. 노무비 내역서와 임금 수령 위임장까지 자동으로 만들고, 서버 없이 내 PC에서 돌아갑니다.">
+<meta property="og:title" content="NOMU KEEPER — 출역은 찍고, 계산은 맡기고">
+<meta property="og:description" content="달력에 공수만 찍으면 노무비 내역서와 위임장까지 자동으로. 영구 사용 24,900원, 서버 없이 내 PC에서.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hadoongstudio.github.io/nomu-keeper/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{--yellow:#FEE500;--ink:#191919;--muted:#5f6672;--line:#e8ebf1;--soft:#f7f8fa}
@@ -101,6 +105,8 @@
     border-radius:999px;padding:16px 40px;font-weight:800;font-size:17px;text-decoration:none;
     box-shadow:0 16px 40px rgba(232,201,0,.35);transition:transform .15s,box-shadow .15s}
   .cta:hover{transform:translateY(-2px);box-shadow:0 20px 46px rgba(232,201,0,.45)}
+  .cta.disabled{display:inline-block;background:#e8ebf1;color:#5f6672;border:1px solid #e8ebf1;box-shadow:none;cursor:default}
+  .notify-link{display:inline-block;margin-top:14px;color:#3c434f;font-size:14.5px;font-weight:700}
   .cta-note{color:var(--muted);font-size:13.5px;margin-top:16px}
 
   footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:28px 0 44px}
@@ -136,7 +142,7 @@
 
 <div class="hero">
   <div class="wrap">
-    <span class="badge">Windows 전용 · 오프라인 · <b>인력소 · 현장 노무관리</b></span>
+    <span class="badge">Windows 전용 · 오프라인 · <b>영구 사용 24,900원</b></span>
     <h1>출역은 찍고,<br><em>계산은 맡기고.</em></h1>
     <p class="lead">달력에 공수만 찍으면, 노무비 내역서와 위임장까지 자동으로 나옵니다.<br>
       엑셀로 다시 옮겨 적는 일, 이제 없습니다.</p>
@@ -155,7 +161,7 @@
       <!-- 스크린샷 1: 대시보드 (screen-dashboard.png) -->
       <div class="shot-slot"><b>대시보드</b><span>스크린샷 자리 — 오늘 출근 인원 · 공수 · 노무비가 한눈에</span></div>
     </figure>
-    <p class="center" style="color:var(--muted);font-size:13.5px;margin-top:14px">실제 프로그램 화면입니다.</p>
+    <p class="center" style="color:var(--muted);font-size:13.5px;margin-top:14px">화면은 준비 중입니다.</p>
   </div>
 </div>
 
@@ -340,9 +346,9 @@
   <div class="wrap">
     <h2>이제 <em>찍어보세요.</em></h2>
     <p class="sub">프로그램은 가볍게, 기능은 무겁게, 사용은 오래.</p>
-    <!-- TODO: 크몽 상품 등록 후 실제 상품 주소로 교체할 것 (지금은 문의 메일) -->
-    <a class="cta" href="mailto:hadoongstudio@gmail.com">문의하기</a>
-    <p class="cta-note">Windows 전용 · 오프라인 · 판매 준비 중</p>
+    <span class="cta disabled" aria-disabled="true">구매 준비 중</span><br>
+    <a class="notify-link" href="mailto:hadoongstudio@gmail.com?subject=%5B%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%5D%20NOMU%20KEEPER">출시하면 알려주세요</a>
+    <p class="cta-note">Windows 전용 · 오프라인 · 크몽 24,900원 · 영구 사용</p>
   </div>
 </div>
 

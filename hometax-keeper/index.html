@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>홈텍스 키퍼 — hadoongstudio</title>
 <meta name="description" content="홈텍스 키퍼는 홈텍스에서 내려받은 매입·매출 텍스트 압축파일을 풀지 않고 그대로 넣으면 자동으로 구분하고 날짜별로 쌓아 주는 Windows 프로그램입니다. 매일 FolderKeeper에 자동 기록되고, 서버 없이 내 PC에서 돌아갑니다.">
+<meta property="og:title" content="홈텍스 키퍼 — 다운받고, 올리고, 끝">
+<meta property="og:description" content="홈텍스 매입·매출 압축파일을 그대로 넣으면 자동으로 구분하고 날짜별로 쌓입니다. 라이트 9,900원부터, 영구 사용.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hadoongstudio.github.io/hometax-keeper/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{--yellow:#FEE500;--ink:#191919;--muted:#5f6672;--line:#e8ebf1;--soft:#f7f8fa}
@@ -79,6 +83,9 @@
   .tier ul{margin:18px 0 0;padding:0;list-style:none;color:#3c434f;font-size:15px}
   .tier li{padding:7px 0;border-top:1px solid var(--line)}
   .tier li b{color:var(--ink)}
+  .tier-name{font-size:15px;font-weight:800;letter-spacing:.02em;margin-bottom:8px}
+  .tier-buy{display:block;text-align:center;background:#e8ebf1;color:#5f6672;border:1px solid var(--line);border-radius:999px;padding:12px 20px;font-weight:800;font-size:15px;margin-top:22px;cursor:default}
+  .tier-notify{display:block;text-align:center;margin-top:12px;color:#3c434f;font-size:14px;font-weight:700}
 
   .faq{display:grid;gap:12px;max-width:760px}
   details{border:1px solid var(--line);border-radius:18px;padding:20px 24px;background:#fff}
@@ -92,6 +99,7 @@
     border-radius:999px;padding:16px 40px;font-weight:800;font-size:17px;cursor:default}
   .cta-note{color:var(--muted);font-size:13.5px;margin-top:16px}
 
+  .notify-link{display:inline-block;margin-top:14px;color:#3c434f;font-size:14.5px;font-weight:700}
   footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:28px 0 44px}
   footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   footer a{text-decoration:none}
@@ -252,7 +260,8 @@
       책과 책갈피, 하위 폴더 개수로 등급이 나뉩니다.</p>
     <div class="tiers">
       <div class="tier">
-        <div class="price"><em>5,900원</em></div>
+        <div class="tier-name">라이트</div>
+        <div class="price"><em>9,900원</em></div>
         <div class="total">총 <b>25개</b> 분석 등록 가능</div>
         <ul>
           <li>책 <b>1개</b></li>
@@ -260,9 +269,12 @@
           <li>하위 폴더 <b>5개</b></li>
           <li>영구 사용</li>
         </ul>
+        <span class="tier-buy" aria-disabled="true">라이트 구매 준비 중</span>
+        <a class="tier-notify" href="mailto:hadoongstudio@gmail.com?subject=%5B%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%5D%20%ED%99%88%ED%85%8D%EC%8A%A4%20%ED%82%A4%ED%8D%BC%20%EB%9D%BC%EC%9D%B4%ED%8A%B8">출시하면 알려주세요</a>
       </div>
       <div class="tier">
-        <div class="price"><em>10,900원</em></div>
+        <div class="tier-name">프로</div>
+        <div class="price"><em>19,900원</em></div>
         <div class="total">총 <b>1,500개</b> 분석 등록 가능</div>
         <ul>
           <li>책 <b>5개</b></li>
@@ -270,9 +282,12 @@
           <li>하위 폴더 <b>30개</b></li>
           <li>영구 사용</li>
         </ul>
+        <span class="tier-buy" aria-disabled="true">프로 구매 준비 중</span>
+        <a class="tier-notify" href="mailto:hadoongstudio@gmail.com?subject=%5B%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%5D%20%ED%99%88%ED%85%8D%EC%8A%A4%20%ED%82%A4%ED%8D%BC%20%ED%94%84%EB%A1%9C">출시하면 알려주세요</a>
       </div>
       <div class="tier">
-        <div class="price"><em>19,900원</em></div>
+        <div class="tier-name">비즈니스</div>
+        <div class="price"><em>29,900원</em></div>
         <div class="total">총 <b>6,000개</b> 분석 등록 가능</div>
         <ul>
           <li>책 <b>8개</b></li>
@@ -280,6 +295,8 @@
           <li>하위 폴더 <b>75개</b></li>
           <li>영구 사용</li>
         </ul>
+        <span class="tier-buy" aria-disabled="true">비즈니스 구매 준비 중</span>
+        <a class="tier-notify" href="mailto:hadoongstudio@gmail.com?subject=%5B%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%5D%20%ED%99%88%ED%85%8D%EC%8A%A4%20%ED%82%A4%ED%8D%BC%20%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4">출시하면 알려주세요</a>
       </div>
     </div>
   </div>
@@ -312,7 +329,7 @@
       </details>
       <details>
         <summary>어디서 사나요?</summary>
-        <p>판매 준비 중입니다.<br>
+        <p>판매 준비 중입니다. 크몽에서 라이트 9,900원, 프로 19,900원, 비즈니스 29,900원으로 판매할 예정입니다.<br>
           궁금한 점은 이메일로 문의해 주세요.</p>
       </details>
     </div>
@@ -323,8 +340,9 @@
   <div class="wrap">
     <h2>다운받고, 올리고,<br><em>끝.</em></h2>
     <p class="sub">프로그램은 가볍게, 기능은 무겁게, 사용은 오래.</p>
-    <span class="cta" aria-disabled="true">구매 준비 중</span>
-    <p class="cta-note">Windows 전용 · 오프라인 · 크몽 5,900원부터 · 영구 사용</p>
+    <span class="cta" aria-disabled="true">구매 준비 중</span><br>
+    <a class="notify-link" href="mailto:hadoongstudio@gmail.com?subject=%5B%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%5D%20%ED%99%88%ED%85%8D%EC%8A%A4%20%ED%82%A4%ED%8D%BC">출시하면 알려주세요</a>
+    <p class="cta-note">Windows 전용 · 오프라인 · 크몽 9,900원부터 · 영구 사용</p>
   </div>
 </div>
 
