@@ -452,7 +452,7 @@ document.querySelectorAll("[data-tab-link]").forEach(el=>el.addEventListener("cl
   document.getElementById("main").scrollIntoView({behavior:"smooth"});
 }));
 const startTab = location.hash.replace("#","");
-setTab(["about","apps","trial","ads"].includes(startTab)?startTab:"trial");
+setTab(["about","apps","trial","ads"].includes(startTab)?startTab:"about");
 
 const tfIds=["tfLink","tfIntro","tfCount","tfStart","tfEnd"];
 function tfText(){
